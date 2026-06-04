@@ -96,9 +96,9 @@ function Navbar({ onNavigateSection, onSelectService }) {
               src="/images/lnrs logo.png"
               alt="LNRS Technologies"
               className="
-              h-18
-              sm:h-20
-              md:h-22
+              h-12
+              sm:h-14
+              md:h-16
               w-auto
               object-contain
               "
@@ -269,6 +269,7 @@ function Navbar({ onNavigateSection, onSelectService }) {
               cursor-pointer
               relative
               z-20
+              md:hidden
               "
               aria-label="Open side menu"
             >
