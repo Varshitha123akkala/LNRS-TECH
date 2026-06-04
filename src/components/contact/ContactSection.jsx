@@ -265,17 +265,16 @@ function AIRadarMap() {
 
 
         {/* Global Connection tag in top-right */}
-        <div className="absolute top-4 right-4 bg-slate-950/80 backdrop-blur-md text-white font-mono text-[8px] md:text-[9px] font-extrabold tracking-widest px-3 py-2 rounded-xl border border-slate-700/50 shadow-lg flex items-center gap-1.5">
+        {/* <div className="absolute top-4 right-4 bg-slate-950/80 backdrop-blur-md text-white font-mono text-[8px] md:text-[9px] font-extrabold tracking-widest px-3 py-2 rounded-xl border border-slate-700/50 shadow-lg flex items-center gap-1.5">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
           <FaWifi />
           <span>NET: CONNECTED</span>
-        </div>
+        </div> */}
       </div>
 
-      {/* Google map iframe with glass blur overlays */}
       <iframe
         title="LNRS Location"
-        src="https://www.google.com/maps?q=14th+Floor,+Manjeera+Trinity+Corporate,+My+Hub+Space-Office,+1306,+JNTU+-+Hitech+City+Rd,+Ashok+Nagar,+KPHB+Phase+3,+Kukatpally,+Hyderabad,+Telangana+500072,+India&output=embed"
+        src="https://www.google.com/maps?q=TSQ+Systems+Private+Limited,+Flat+No+101,+Meta+Towers,+Street+5,+Opposite+To+Treeinn+Hotel,+Hitech+City,+Hyderabad,+Telangana+500081&t=&z=15&ie=UTF8&iwloc=&output=embed"
         className="w-full h-[300px] md:h-[500px] border-0 relative z-10 transition-transform duration-700 group-hover:scale-103"
         loading="lazy"
       />
@@ -361,11 +360,10 @@ function ContactSection() {
               glowColor="rgba(14, 165, 233, 0.15)"
               title="Office Location"
             >
-              14th Floor, Manjeera Trinity Corporate,<br />
-              My Hub Space-Office, 1306,<br />
-              JNTU - Hitech City Rd, Ashok Nagar,<br />
-              KPHB Phase 3, Kukatpally,<br />
-              Hyderabad, Telangana 500072, India
+              Flat No 101, Meta Towers,<br />
+              Street 5, Opposite To Treeinn Hotel,<br />
+              Hitech City, Hyderabad,<br />
+              Telangana 500081, India
             </HolographicInfoCard>
 
             {/* Card 2: Phone & Email Gateway */}
@@ -378,14 +376,14 @@ function ContactSection() {
               <div className="space-y-4">
                 <div>
                   <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-widest block">Corporate E-Mail</span>
-                  <a href="mailto:talentacquisitiongroup@lnrstechnologies.com" className="text-cyan-500 font-semibold hover:underline break-all block mt-1">
-                    talentacquisitiongroup@lnrstechnologies.com
+                  <a href="mailto:info@lnrstechnologies.com" className="text-cyan-500 font-semibold hover:underline break-all block mt-1">
+                    info@lnrstechnologies.com
                   </a>
                 </div>
                 <div>
                   <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-widest block">Tele-Support</span>
-                  <a href="tel:+919876543210" className="text-cyan-500 font-semibold hover:underline block mt-1">
-                    +91 9876543210
+                  <a href="tel:+918897862586" className="text-cyan-500 font-semibold hover:underline block mt-1">
+                    +91 8897862586
                   </a>
                 </div>
               </div>

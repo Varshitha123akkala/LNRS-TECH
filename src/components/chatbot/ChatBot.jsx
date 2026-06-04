@@ -3,39 +3,39 @@ import { useState } from "react";
 const qaData = [
 
   {
-    question: "🚀 What services does LNRS provide?",
+    question: "What services does LNRS provide?",
     answer:
       "LNRS Technologies provides AI Engineering, Full Stack Development, Cloud Infrastructure, UI/UX Designing, Digital Marketing, Salesforce Solutions, and Enterprise Automation Systems.",
   },
 
   {
-    question: "🤖 Tell me about AI solutions",
+    question: "Tell me about AI solutions",
     answer:
       "We build intelligent AI-powered enterprise ecosystems using Machine Learning, Automation Systems, Cloud AI Services, and scalable digital platforms.",
   },
 
   {
-    question: "🌍 Where is LNRS Technologies located?",
+    question: "Where is LNRS Technologies located?",
     answer:
-      "Our corporate office is located at Manjeera Trinity Corporate, Kukatpally, Hyderabad, Telangana, India.",
+      "Our corporate office is located at Flat No 101, Meta Towers,Street 5, Opposite To Treeinn Hotel,Hitech City,Hyderabad,Telangana,500081",
   },
 
   {
-    question: "🎓 Do you provide internships?",
+    question: "Do you provide internships?",
     answer:
-      "Yes 👋 LNRS Technologies provides internships, technical training programs, and real-world project exposure for students and developers.",
+      "Yes LNRS Technologies provides internships, technical training programs, and real-world project exposure for students and developers.",
   },
 
   {
-    question: "☁️ Which technologies do you use?",
+    question: "Which technologies do you use?",
     answer:
       "We work with React, Node.js, Salesforce, Azure, AWS, MongoDB, AI Systems, Cloud Infrastructure, and Enterprise Technologies.",
   },
 
   {
-    question: "📞 How can I contact LNRS?",
+    question: "How can I contact LNRS?",
     answer:
-      "You can contact LNRS Technologies via talentacquisitiongroup@lnrstechnologies.com",
+      "You can contact LNRS Technologies via info@lnrstechnologies.com",
   },
 
 ];
@@ -203,7 +203,7 @@ function ChatBot() {
               shadow-sm
               "
             >
-              👋 Welcome to LNRS AI Assistant.
+              Welcome to LNRS AI Assistant.
               Explore our services, technology ecosystem,
               AI solutions, and enterprise platforms.
             </div>

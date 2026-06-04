@@ -388,15 +388,15 @@ function FooterSection({ onNavigateSection = () => { } }) {
               <div className="space-y-2 text-slate-400 font-medium text-xs md:text-sm">
                 <div className="flex items-center gap-3">
                   <FaMapMarkerAlt className="text-cyan-400 text-sm" />
-                  <span>Hyderabad, Telangana, India</span>
+                  <span>Flat No 101, Meta Towers,Street 5, Opposite To Treeinn Hotel,Hitech City,Hyderabad,Telangana,500081</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <FaEnvelope className="text-cyan-400 text-sm" />
-                  <a href="mailto:talentacquisitiongroup@lnrstechnologies.com" className="hover:text-cyan-400 transition-colors duration-300">talentacquisitiongroup@lnrstechnologies.com</a>
+                  <a href="mailto:info@lnrstechnologies.com" className="hover:text-cyan-400 transition-colors duration-300">info@lnrstechnologies.com</a>
                 </div>
                 <div className="flex items-center gap-3">
                   <FaPhoneAlt className="text-cyan-400 text-sm" />
-                  <a href="tel:+919876543210" className="hover:text-cyan-400 transition-colors duration-300">+91 9876543210</a>
+                  <a href="tel:+918897862586" className="hover:text-cyan-400 transition-colors duration-300">+91 8897862586</a>
                 </div>
               </div>
             </div>
@@ -406,7 +406,7 @@ function FooterSection({ onNavigateSection = () => { } }) {
               <SocialPortalNode href="https://facebook.com" icon={FaFacebookF} label="Facebook" color="bg-blue-600" glow="shadow-[0_0_12px_rgba(59,130,246,0.5)]" />
               <SocialPortalNode href="https://linkedin.com" icon={FaLinkedinIn} label="LinkedIn" color="bg-cyan-600" glow="shadow-[0_0_12px_rgba(6,182,212,0.5)]" />
               <SocialPortalNode href="https://instagram.com" icon={FaInstagram} label="Instagram" color="bg-pink-600" glow="shadow-[0_0_12px_rgba(236,72,153,0.5)]" />
-              <SocialPortalNode href="https://github.com" icon={FaGithub} label="GitHub" color="bg-slate-700" glow="shadow-[0_0_12px_rgba(100,116,139,0.5)]" />
+              {/* <SocialPortalNode href="https://github.com" icon={FaGithub} label="GitHub" color="bg-slate-700" glow="shadow-[0_0_12px_rgba(100,116,139,0.5)]" /> */}
             </div>
           </div>
 
