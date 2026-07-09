@@ -22,7 +22,7 @@ function HeroSlider() {
   return (
     <section
       id="home"
-      className="relative min-h-screen bg-[#f8fafc] text-slate-900 flex items-center pt-24 lg:pt-0 overflow-hidden z-10"
+      className="relative min-h-screen bg-white text-slate-900 flex items-center pt-24 lg:pt-0 overflow-hidden z-10"
     >
       {/* Mobile & Tablet Background Image Overlay with Zoom-Pan */}
       <div className="absolute inset-0 z-0 lg:hidden block pointer-events-none overflow-hidden">
@@ -89,8 +89,8 @@ function HeroSlider() {
                 backgroundImage: 'url("/images/glass_building.png")',
                 backgroundSize: 'cover',
                 backgroundPosition: 'center right',
-                WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.15) 12%, black 45%)',
-                maskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.15) 12%, black 45%)'
+                WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.02) 10%, rgba(0,0,0,0.15) 22%, rgba(0,0,0,0.6) 42%, black 65%)',
+                maskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.02) 10%, rgba(0,0,0,0.15) 22%, rgba(0,0,0,0.6) 42%, black 65%)'
               }}
             />
           </div>
