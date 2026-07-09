@@ -260,8 +260,7 @@ function Navbar({ onNavigateSection, onSelectService, onSelectCareerTab, activeV
                         {whatWeDoData.technologies.map((item, idx) => (
                           <span 
                             key={idx} 
-                            className="text-xs text-slate-600 hover:text-blue-600 font-semibold hover:translate-x-1 transition-all duration-200 cursor-pointer"
-                            onClick={() => { setActiveDropdown(null); onNavigateSection && onNavigateSection("solutions"); }}
+                            className="text-xs text-slate-500 font-semibold select-none transition-all duration-200"
                           >
                             {item}
                           </span>
@@ -278,8 +277,7 @@ function Navbar({ onNavigateSection, onSelectService, onSelectCareerTab, activeV
                         {whatWeDoData.solutions.map((item, idx) => (
                           <span 
                             key={idx} 
-                            className="text-xs text-slate-600 hover:text-blue-600 font-semibold hover:translate-x-1 transition-all duration-200 cursor-pointer"
-                            onClick={() => { setActiveDropdown(null); onNavigateSection && onNavigateSection("solutions"); }}
+                            className="text-xs text-slate-500 font-semibold select-none transition-all duration-200"
                           >
                             {item}
                           </span>
@@ -296,8 +294,7 @@ function Navbar({ onNavigateSection, onSelectService, onSelectCareerTab, activeV
                         {whatWeDoData.industries.map((item, idx) => (
                           <span 
                             key={idx} 
-                            className="text-xs text-slate-600 hover:text-blue-600 font-semibold hover:translate-x-1 transition-all duration-200 cursor-pointer"
-                            onClick={() => { setActiveDropdown(null); onNavigateSection && onNavigateSection("solutions"); }}
+                            className="text-xs text-slate-500 font-semibold select-none transition-all duration-200"
                           >
                             {item}
                           </span>
@@ -643,8 +640,7 @@ function Navbar({ onNavigateSection, onSelectService, onSelectCareerTab, activeV
                                   {whatWeDoData.technologies.map((x, i) => (
                                     <span 
                                       key={i} 
-                                      className="text-[11px] text-slate-300 font-medium hover:text-cyan-400 cursor-pointer transition-colors"
-                                      onClick={() => { setDrawerOpen(false); onNavigateSection && onNavigateSection("solutions"); }}
+                                      className="text-[11px] text-slate-400 font-medium select-none transition-colors"
                                     >
                                       {x}
                                     </span>
@@ -657,8 +653,7 @@ function Navbar({ onNavigateSection, onSelectService, onSelectCareerTab, activeV
                                   {whatWeDoData.solutions.map((x, i) => (
                                     <span 
                                       key={i} 
-                                      className="text-[11px] text-slate-300 font-medium hover:text-cyan-400 cursor-pointer transition-colors"
-                                      onClick={() => { setDrawerOpen(false); onNavigateSection && onNavigateSection("solutions"); }}
+                                      className="text-[11px] text-slate-400 font-medium select-none transition-colors"
                                     >
                                       {x}
                                     </span>
@@ -671,8 +666,7 @@ function Navbar({ onNavigateSection, onSelectService, onSelectCareerTab, activeV
                                   {whatWeDoData.industries.map((x, i) => (
                                     <span 
                                       key={i} 
-                                      className="text-[11px] text-slate-300 font-medium hover:text-cyan-400 cursor-pointer transition-colors"
-                                      onClick={() => { setDrawerOpen(false); onNavigateSection && onNavigateSection("solutions"); }}
+                                      className="text-[11px] text-slate-400 font-medium select-none transition-colors"
                                     >
                                       {x}
                                     </span>
