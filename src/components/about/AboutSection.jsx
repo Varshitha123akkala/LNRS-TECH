@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence, useInView } from "framer-motion";
+import { motion, AnimatePresence, useInView, useScroll, useTransform } from "framer-motion";
 import { useLanguage } from "../../context/LanguageContext";
 import { translations } from "../../translations/translations";
 import {
@@ -265,8 +265,17 @@ function AIConstellationGraphic() {
     };
     canvas.addEventListener("click", handleCanvasClick);
 
+    let isVisible = true;
+    let isLoopRunning = true;
+
     // Render loop
     const render = () => {
+      if (!isVisible) {
+        isLoopRunning = false;
+        return;
+      }
+      isLoopRunning = true;
+
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       const cx = canvas.width / 2;
       const cy = canvas.height / 2;
@@ -413,6 +422,17 @@ function AIConstellationGraphic() {
 
       raf = requestAnimationFrame(render);
     };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible && !isLoopRunning) {
+          render();
+        }
+      });
+    }, { threshold: 0.05 });
+    observer.observe(canvas);
+
     render();
 
     return () => {
@@ -420,6 +440,7 @@ function AIConstellationGraphic() {
       canvas.removeEventListener("mousemove", handleMouseMove);
       canvas.removeEventListener("mouseleave", handleMouseLeave);
       canvas.removeEventListener("click", handleCanvasClick);
+      observer.disconnect();
       cancelAnimationFrame(raf);
     };
   }, []);
@@ -456,7 +477,6 @@ function AIConstellationGraphic() {
             className="absolute bottom-5 left-1/2 -translate-x-1/2 bg-slate-950/95 text-white backdrop-blur-md rounded-full px-5 py-2 border border-slate-800/80 shadow-2xl z-30 flex items-center gap-3 text-[10px] font-bold tracking-wider select-none uppercase font-mono"
           >
             <span style={{ color: activeNode.color }}>{activeNode.icon}</span>
-            <span>SYSTEM ACTIVE:</span>
             <span style={{ color: activeNode.color }}>{activeNode.label}</span>
             <button 
               onClick={() => setActiveNode(null)} 
@@ -711,6 +731,39 @@ function InnovationBlock() {
   const t = translations[language];
   const [openVision, setOpenVision] = useState(false);
 
+  const sectionRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"]
+  });
+
+  const bgY = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1.14, 1.02]);
+
+  const sidebarVariants = {
+    hidden: { opacity: 0, x: -100 },
+    visible: {
+      opacity: 1,
+      x: 0,
+      transition: {
+        type: "spring",
+        stiffness: 70,
+        damping: 14,
+        staggerChildren: 0.1,
+        delayChildren: 0.15
+      }
+    }
+  };
+
+  const childVariants = {
+    hidden: { opacity: 0, y: 15 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { type: "spring", stiffness: 90, damping: 14 }
+    }
+  };
+
   useEffect(() => {
     if (openVision) {
       document.body.style.overflow = "hidden";
@@ -762,115 +815,59 @@ function InnovationBlock() {
       {/* MAIN SECTION */}
       <section
         id="about"
-        className="bg-white text-black overflow-hidden py-8 lg:py-12 relative z-10"
+        ref={sectionRef}
+        className="relative overflow-hidden py-16 md:py-24 lg:py-32 z-10 flex items-center min-h-[480px] bg-slate-900"
       >
-        {/* Glow Spheres */}
-        <div className="absolute top-1/4 left-10 w-[450px] h-[450px] bg-cyan-300/10 rounded-full blur-[110px] pointer-events-none z-0" />
-        <div className="absolute bottom-1/4 right-10 w-[450px] h-[450px] bg-cyan-300/5 rounded-full blur-[110px] pointer-events-none z-0" />
+        {/* Full-width Realistic Boardroom Background Image with Scroll Zoom */}
+        <motion.div
+          style={{ y: bgY, scale: bgScale }}
+          className="absolute inset-0 z-0 h-[112%] -top-[6%]"
+        >
+          <img
+            src="/images/about_us_hero_perfect.png"
+            alt="LNRS Technologies Professional Team Collaboration"
+            className="w-full h-full object-cover object-right md:object-[80%_30%] select-none pointer-events-none"
+          />
+          {/* Subtle overlay to balance lighting and text readability */}
+          <div className="absolute inset-0 bg-slate-950/20" />
+        </motion.div>
 
-        <div className="max-w-7xl mx-auto px-6 lg:px-10 w-full relative z-10">
-          <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-            
-            {/* LEFT COLUMN - CONTENT */}
-            <motion.div
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true, margin: "-100px" }}
-              className="space-y-6"
+        {/* Absolute Left Sidebar Card (rounded-none) */}
+        <motion.div
+          variants={sidebarVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          className="absolute left-0 top-0 bottom-0 z-20 w-full md:w-[380px] lg:w-[410px] bg-[#0f4c81]/80 sm:bg-[#0f4c81]/65 backdrop-blur-lg text-white p-6 md:p-8 lg:p-10 flex flex-col justify-center border-r border-white/25 text-left rounded-none shadow-[10px_0_50px_rgba(15,23,42,0.12)]"
+        >
+          <motion.div variants={childVariants} className="w-fit">
+            <span className="inline-flex items-center text-[9px] font-black tracking-[0.25em] uppercase text-blue-200 bg-blue-900/40 border border-blue-400/35 px-3 py-1 rounded-none mb-3.5 w-fit">
+              START YOUR JOURNEY
+            </span>
+          </motion.div>
+          
+          <motion.h2 variants={childVariants} className="text-2xl md:text-3xl font-black tracking-tight mb-3 select-none leading-tight">
+            About us
+          </motion.h2>
+          
+          <motion.p variants={childVariants} className="text-[11px] sm:text-xs leading-relaxed text-slate-100/90 font-medium mb-5">
+            LNRS Technologies is a trusted software development and IT services company helping organizations accelerate digital transformation through innovative technology. Our expertise spans Artificial Intelligence, Custom Software Development, Enterprise Applications, Cloud Solutions, DevOps, Cybersecurity, Data Engineering, UI/UX Design, and IT Consulting.
+            <br /><br />
+            We partner with startups, SMEs, and enterprises to build secure, scalable, and future-ready digital solutions that solve real business challenges.
+          </motion.p>
+          
+          {/* Explore More CTA Button */}
+          <motion.div variants={childVariants} className="w-fit">
+            <motion.button
+              onClick={() => setOpenVision(true)}
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.98 }}
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-white hover:bg-slate-100 text-[#0f4c81] font-bold text-xs shadow-md cursor-pointer transition-all duration-300 border-none rounded-none w-fit"
             >
-              <div className="space-y-3">
-                <span className="uppercase tracking-[0.35em] text-cyan-500 font-semibold text-[10px] bg-cyan-500/5 px-3.5 py-1.5 rounded-full border border-cyan-400/20 select-none">
-                  {t.innovation.tag}
-                </span>
-                <div className="pt-1">
-                  <AnimatedTitle text={t.innovation.title} />
-                </div>
-              </div>
-
-              <p className="text-sm md:text-base text-slate-500 leading-relaxed font-light max-w-2xl pt-1">
-                {t.innovation.description}
-              </p>
-
-              {/* Decorative brand slogan */}
-              <div className="text-[10px] uppercase tracking-[0.45em] text-slate-400 font-semibold border-l-2 border-cyan-400 pl-4 py-1">
-                Learn. Grow. Transform. Build the Future.
-              </div>
-
-              {/* CTAS */}
-              <div className="flex flex-wrap gap-4 pt-2">
-                <motion.button
-                  onClick={() => setOpenVision(true)}
-                  whileHover={{ scale: 1.03 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="
-                    flex
-                    items-center
-                    gap-2.5
-                    px-7
-                    py-3.5
-                    rounded-full
-                    bg-black
-                    text-white
-                    font-semibold
-                    text-sm
-                    shadow-md
-                    shadow-black/5
-                    hover:bg-cyan-400
-                    hover:text-black
-                    hover:shadow-cyan-300/10
-                    transition-all
-                    duration-300
-                    group
-                  "
-                >
-                  {t.innovation.button}
-                  <FaArrowRight className="group-hover:translate-x-1 transition-transform duration-300 text-xs" />
-                </motion.button>
-              </div>
-            </motion.div>
-
-            {/* RIGHT COLUMN - VISUAL GRAPHIC AND METRICS */}
-            <div className="space-y-6">
-              {/* Animated Skill Tree Graphic */}
-              <AIConstellationGraphic />
-
-              {/* STATS METRICS CARDS */}
-              <div className="grid sm:grid-cols-3 gap-4">
-                {/* Metric 1 */}
-                <SpotlightCard className="text-center sm:text-left py-4 px-4 flex flex-col justify-center rounded-[20px]">
-                  <h3 className="text-xl md:text-2xl font-semibold text-slate-900 bg-gradient-to-r from-cyan-400 to-sky-500 bg-clip-text text-transparent">
-                    <Counter endValue="200" suffix="+" />
-                  </h3>
-                  <p className="text-[9px] font-semibold text-slate-400 uppercase tracking-widest mt-1">
-                    {t.innovation.skilled}
-                  </p>
-                </SpotlightCard>
-
-                {/* Metric 2 */}
-                <SpotlightCard className="text-center sm:text-left py-4 px-4 flex flex-col justify-center rounded-[20px]">
-                  <h3 className="text-xl md:text-2xl font-semibold text-slate-900 bg-gradient-to-r from-cyan-400 to-sky-500 bg-clip-text text-transparent">
-                    Global
-                  </h3>
-                  <p className="text-[9px] font-semibold text-slate-400 uppercase tracking-widest mt-1">
-                    {t.innovation.ecosystem}
-                  </p>
-                </SpotlightCard>
-
-                {/* Metric 3 */}
-                <SpotlightCard className="text-center sm:text-left py-4 px-4 flex flex-col justify-center rounded-[20px]">
-                  <h3 className="text-xl md:text-2xl font-semibold text-slate-900 bg-gradient-to-r from-cyan-400 to-sky-500 bg-clip-text text-transparent">
-                    24/7
-                  </h3>
-                  <p className="text-[9px] font-semibold text-slate-400 uppercase tracking-widest mt-1">
-                    {t.innovation.infrastructure}
-                  </p>
-                </SpotlightCard>
-              </div>
-            </div>
-
-          </div>
-        </div>
+              Explore More &rarr;
+            </motion.button>
+          </motion.div>
+        </motion.div>
       </section>
 
       {/* ================= VISION MODAL ================= */}

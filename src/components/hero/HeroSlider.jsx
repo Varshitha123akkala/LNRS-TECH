@@ -1,225 +1,99 @@
-import { useEffect, useState } from "react"; // eslint-disable-line no-unused-vars
-
-import { Swiper, SwiperSlide } from "swiper/react";
-
-import {
-  Autoplay,
-  EffectCreative,
-} from "swiper/modules";
-
-import { motion, AnimatePresence } from "framer-motion"; // eslint-disable-line no-unused-vars
-
+import { useEffect, useState } from "react";
 import { useLanguage } from "../../context/LanguageContext";
-
 import { translations } from "../../translations/translations";
-
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
-import "swiper/css/effect-creative";
-
 import "./HeroSlider.css";
 
-const slides = [
-
-  {
-    image:
-      "https://images.unsplash.com/photo-1522202176988-66273c2fd55f",
-  },
-
-  {
-    image:
-      "https://images.unsplash.com/photo-1516321318423-f06f85e504b3",
-  },
-
-  {
-    image:
-      "https://images.unsplash.com/photo-1552664730-d307ca884978",
-  },
-
-];
-
 function HeroSlider() {
-
   const { language } = useLanguage();
-
   const t = translations[language];
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const handleScrollTo = (id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+    }
+  };
 
   return (
-    <>
-
-      {/* HERO */}
-      <section
-        id="home"
-        className="
-        h-screen
-        relative
-        overflow-hidden
-        "
-      >
-
-        {/* BACKGROUND VIDEO */}
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="
-          absolute
-          inset-0
-          w-full
-          h-full
-          object-cover
-          z-0
-          pointer-events-none
-          "
-        >
-          <source src="/videos/ai video.mp4" type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
-
-        {/* OVERLAYS FOR MAXIMUM CONTRAST */}
-        <div className="absolute inset-0 bg-black/65 z-[1]" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-transparent z-[2]" />
+    <section
+      id="home"
+      className="relative min-h-screen bg-[#f8fafc] text-slate-900 flex items-center pt-24 md:pt-0 overflow-hidden z-10"
+    >
+      {/* Mobile-Only Background Image Overlay */}
+      <div 
+        className="absolute inset-0 z-0 bg-cover bg-center md:hidden block pointer-events-none"
+        style={{
+          backgroundImage: 'url("/images/glass_building.png")',
+        }}
+      />
 
 
+      {/* Background visual decorations (subtle gradients/dots) */}
+      <div className="absolute top-0 left-0 w-full h-full pointer-events-none overflow-hidden z-0">
+        <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-blue-100/40 rounded-full blur-[120px]" />
+        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-cyan-100/30 rounded-full blur-[100px]" />
+      </div>
 
-        {/* SWIPER */}
-        <Swiper
-          modules={[
-            Autoplay,
-            EffectCreative,
-          ]}
+      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-16 grid grid-cols-1 md:grid-cols-12 gap-8 items-center h-full relative z-10 py-12 md:py-0">
+        {/* LEFT COLUMN: Main Typography & CTAs */}
+        <div className={`col-span-1 md:col-span-6 flex flex-col justify-center text-left transition-all duration-1000 transform ${mounted ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-10'}`}>
 
-          effect="creative"
+          {/* Main Title */}
+          <h1 className="text-3xl sm:text-4xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-slate-900 leading-[1.12] mb-6 tracking-tight">
+            {t.hero.titlePart1}
+            <span className="text-blue-600 drop-shadow-[0_2px_10px_rgba(37,99,235,0.08)] bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+              {t.hero.titlePart2}
+            </span>
+          </h1>
 
-          creativeEffect={{
+          {/* Description */}
+          <p className="text-slate-950 md:text-slate-600 text-sm sm:text-base md:text-lg mb-8 leading-relaxed max-w-xl font-bold md:font-medium">
+            {t.hero.description}
+          </p>
 
-            prev: {
-              shadow: true,
-              translate: ["-20%", 0, -1],
-              opacity: 0.5,
-            },
+          {/* CTAs */}
+          <div className="flex flex-row gap-2.5 sm:gap-4 items-center">
+            <button
+              onClick={() => handleScrollTo("services")}
+              className="flex-1 md:flex-initial px-3 py-2.5 sm:px-7 sm:py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-none md:rounded-xl shadow-md hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-1.5 hover:-translate-y-0.5 select-none border border-transparent text-[11px] sm:text-base cursor-pointer"
+            >
+              {t.hero.exploreBtn}
+              <span className="text-xs sm:text-sm">→</span>
+            </button>
+            <button
+              onClick={() => handleScrollTo("contact")}
+              className="flex-1 md:flex-initial px-3 py-2.5 sm:px-7 sm:py-4 bg-white hover:bg-slate-50 text-slate-700 font-bold rounded-none md:rounded-xl border border-slate-200 shadow-sm transition-all duration-300 flex items-center justify-center hover:-translate-y-0.5 select-none text-[11px] sm:text-base cursor-pointer"
+            >
+              {t.hero.talkBtn}
+            </button>
+          </div>
+        </div>
 
-            next: {
-              translate: ["100%", 0, 0],
-              scale: 0.92,
-            },
+        {/* RIGHT COLUMN: Building Image & Floating Card */}
+        <div className={`col-span-1 md:col-span-6 relative h-full min-h-[300px] md:min-h-[600px] items-center transition-all duration-1000 delay-300 transform ${mounted ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-10'} hidden md:flex`}>
+          
+          {/* Building image with smooth gradient blend mask (Desktop Only) */}
+          <div className="absolute right-[-4vw] lg:right-[-8vw] top-[-5vh] bottom-[-5vh] w-[120%] h-[110%] hidden md:block overflow-hidden">
+            <div 
+              className="w-full h-full hero-building-image"
+              style={{
+                backgroundImage: 'url("/images/glass_building.png")',
+                backgroundSize: 'cover',
+                backgroundPosition: 'center right',
+                WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.15) 12%, black 45%)',
+                maskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.15) 12%, black 45%)'
+              }}
+            />
+          </div>
 
-          }}
-
-          speed={2200}
-
-          autoplay={{
-            delay: 5000,
-            disableOnInteraction: false,
-          }}
-
-          loop={true}
-
-          className="h-full"
-        >
-
-          {slides.map((slide, index) => (
-
-            <SwiperSlide key={index}>
-
-              <div
-                className="
-                h-screen
-                relative
-                w-full
-                "
-              >
-
-                {/* CONTENT */}
-                <div
-                  className="
-                  relative
-                  z-20
-
-                  h-full
-
-                  flex
-                  items-center
-                  justify-center
-
-                  text-center
-
-                  px-5
-                  md:px-6
-                  "
-                >
-
-                  <div className="hero-content-wrapper max-w-4xl mx-auto flex flex-col items-center justify-center">
-
-                    {/* SUBTITLE */}
-                    <p
-                      className="
-                      text-cyan-400
-                      drop-shadow-[0_0_8px_rgba(6,182,212,0.4)]
-
-                      uppercase
-
-                      tracking-[0.25em]
-                      md:tracking-[0.5em]
-
-                      text-[10px]
-                      md:text-sm
-
-                      mb-6
-                      md:mb-8
-
-                      font-semibold
-                      "
-                    >
-
-                      {t.hero.slides[index].subtitle}
-
-                    </p>
-
-                    {/* TITLE */}
-                    <h1
-                      className="
-                      max-w-5xl
-
-                      mx-auto
-
-                      text-3xl
-                      sm:text-4xl
-                      md:text-6xl
-                      lg:text-7xl
-
-                      font-semibold
-
-                      leading-tight
-                      tracking-tight
-
-                      text-white
-                      drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]
-                      "
-                    >
-
-                      {t.hero.slides[index].title}
-
-                    </h1>
-
-                  </div>
-
-                </div>
-
-              </div>
-
-            </SwiperSlide>
-
-          ))}
-
-        </Swiper>
-
-      </section>
-
-    </>
-
+        </div>
+      </div>
+    </section>
   );
 }
 

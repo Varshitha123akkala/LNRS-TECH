@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { FaArrowLeft, FaCogs, FaTools } from "react-icons/fa";
 import { useLanguage } from "../../context/LanguageContext";
@@ -5,16 +6,36 @@ import { translations } from "../../translations/translations";
 
 const serviceImages = [
   "/images/ai and data.jpeg",                                    // index 0: Data & AI Engineering
-  "https://images.unsplash.com/photo-1498050108023-c5249f4df085", // index 1: Website Development
+  "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80", // index 1: Website Development
   "/images/cloud.jpeg",                                          // index 2: Cloud Services
-  "https://images.unsplash.com/photo-1559028012-481c04fa702d", // index 3: UI/UX Designing
-  "https://images.unsplash.com/photo-1460925895917-afdab827c52f", // index 4: Digital Marketing
-  "https://images.unsplash.com/photo-1515879218367-8466d910aaa4", // index 5: Full Stack Development
+  "https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&w=1200&q=80", // index 3: UI/UX Designing
+  "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80", // index 4: Digital Marketing
+  "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1200&q=80", // index 5: Full Stack Development
 ];
 
 function ServiceDetailsPage({ service, onBack }) {
   const { language } = useLanguage();
   const t = translations[language];
+
+  const [isMobile, setIsMobile] = useState(false);
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+
+    const timer = setTimeout(() => {
+      setShouldLoadVideo(true);
+    }, 800);
+
+    return () => {
+      window.removeEventListener("resize", checkMobile);
+      clearTimeout(timer);
+    };
+  }, []);
 
   if (!service) return null;
 
@@ -46,21 +67,25 @@ function ServiceDetailsPage({ service, onBack }) {
 
   return (
     <div className="relative w-full min-h-screen bg-black text-white flex flex-col">
-      {/* Background Video */}
-      <video
-        key={videoSrc}
-        autoPlay
-        loop
-        muted
-        playsInline
-        className="fixed inset-0 w-full h-full object-cover z-0 pointer-events-none"
-      >
-        <source src={videoSrc} type="video/mp4" />
+      {/* Background Video or Fallback Image */}
+      {isMobile ? (
         <div
-          className="absolute inset-0 bg-cover bg-center"
+          className="fixed inset-0 w-full h-full bg-cover bg-center z-0 pointer-events-none"
           style={{ backgroundImage: `url(${bgImage})` }}
         />
-      </video>
+      ) : (
+        <video
+          key={videoSrc}
+          autoPlay
+          loop
+          muted
+          playsInline
+          poster={bgImage}
+          className="fixed inset-0 w-full h-full object-cover z-0 pointer-events-none"
+        >
+          {shouldLoadVideo && <source src={videoSrc} type="video/mp4" />}
+        </video>
+      )}
 
       {/* Luxury gradients */}
       <div className="absolute inset-0 bg-black/55 z-[1]" />
@@ -74,41 +99,18 @@ function ServiceDetailsPage({ service, onBack }) {
       <div className="relative z-10 w-full px-6 md:px-12 pt-20 md:pt-24 pb-8 space-y-10">
         
         {/* BACK TO SERVICES LINK */}
-        <div className="w-full flex justify-start">
-          <motion.button
-            onClick={onBack}
-            whileHover={{ scale: 1.03, x: -4 }}
-            whileTap={{ scale: 0.97 }}
-            className="
-              flex
-              items-center
-              gap-2
-              px-4
-              py-2
-              rounded-full
-              bg-cyan-500/10
-              border
-              border-cyan-500/30
-              text-cyan-400
-              hover:bg-cyan-500
-              hover:text-black
-              hover:border-cyan-500
-              transition-all
-              duration-300
-              text-xs
-              tracking-wider
-              uppercase
-              font-semibold
-              select-none
-              cursor-pointer
-              backdrop-blur-sm
-              shadow-lg
-              shadow-cyan-500/5
-            "
-          >
-            <FaArrowLeft className="text-[10px]" />
-            <span>{language === "te" ? "సేవలకు తిరిగి వెళ్ళండి" : language === "hi" ? "सेवाओं पर वापस जाएं" : "Back to Services"}</span>
-          </motion.button>
+        <div className="w-full flex items-center gap-2 select-none justify-start">
+          
+          <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.25em] text-gray-400">
+            <span className="cursor-pointer hover:text-white" onClick={onBack}>Home</span>
+            <span className="text-gray-600 font-normal">/</span>
+            <span className="cursor-pointer hover:text-white" onClick={onBack}>Solutions</span>
+            <span className="text-gray-600 font-normal">/</span>
+            <span className="text-cyan-400 flex items-center gap-1">
+              {service.title.split(" & ")[0].split(" Development")[0]}
+              <span className="text-[8px] text-cyan-400">▼</span>
+            </span>
+          </div>
         </div>
 
         {/* MAIN CONTENT CONTAINER */}
@@ -204,13 +206,6 @@ function ServiceDetailsPage({ service, onBack }) {
               </div>
             )}
           </motion.div>
-        </div>
-
-        {/* FOOTER LICENSE */}
-        <div className="text-center pt-2 border-t border-white/5 w-full select-none">
-          <p className="text-[9px] text-gray-500">
-            LNRS Technologies • AI Powered Enterprise Ecosystem
-          </p>
         </div>
 
       </div>

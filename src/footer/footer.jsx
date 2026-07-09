@@ -4,154 +4,33 @@ import {
   FaFacebookF,
   FaLinkedinIn,
   FaInstagram,
-  FaGithub,
   FaMapMarkerAlt,
   FaEnvelope,
-  FaPhoneAlt,
-  FaTerminal
+  FaPhoneAlt
 } from "react-icons/fa";
 
 // ================= FUTURISTIC CANVAS ECOSYSTEM BACKGROUND =================
+const driftPointsFooter = [
+  { size: 3, left: 12, top: 20, dx: 35, dy: -60, duration: 16, color: "#22d3ee" },
+  { size: 4, left: 30, top: 65, dx: -20, dy: -40, duration: 20, color: "#a855f7" },
+  { size: 2, left: 75, top: 15, dx: 25, dy: -70, duration: 14, color: "#22d3ee" },
+  { size: 5, left: 22, top: 80, dx: -15, dy: -50, duration: 24, color: "#a855f7" },
+  { size: 3, left: 88, top: 70, dx: 20, dy: -35, duration: 18, color: "#22d3ee" },
+  { size: 4, left: 50, top: 40, dx: -25, dy: -55, duration: 22, color: "#a855f7" },
+];
+
 function EcosystemBackground() {
   return (
     <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
-      {/* Dark luxury space grid */}
-      <div
-        className="absolute inset-0 opacity-[0.08]"
-        style={{
-          backgroundImage: `radial-gradient(rgba(34, 211, 238, 0.3) 1px, transparent 1px)`,
-          backgroundSize: "28px 28px",
-        }}
-      />
-
       {/* Holographic glowing hubs */}
-      <div className="absolute -top-1/4 -left-1/4 w-[600px] h-[600px] bg-cyan-500/10 rounded-full blur-[150px] animate-pulse pointer-events-none" style={{ animationDuration: "12s" }} />
-      <div className="absolute -bottom-1/4 -right-1/4 w-[700px] h-[700px] bg-purple-600/10 rounded-full blur-[160px] animate-pulse pointer-events-none" style={{ animationDuration: "16s" }} />
-      <div className="absolute top-1/2 left-1/3 w-[300px] h-[300px] bg-indigo-500/5 rounded-full blur-[100px] pointer-events-none" />
-
-      {/* active SVG neural lines */}
-      <svg className="absolute inset-0 w-full h-full opacity-[0.12] stroke-cyan-500 pointer-events-none" fill="none">
-        <path d="M -100,150 Q 300,50 700,200 T 1500,100" strokeWidth="1.5" strokeDasharray="12 6">
-          <animate attributeName="stroke-dashoffset" values="1000;0" dur="30s" repeatCount="indefinite" />
-        </path>
-        <path d="M -50,450 Q 500,600 900,350 T 1600,500" stroke="rgba(168, 85, 247, 0.7)" strokeWidth="1.5" strokeDasharray="15 5">
-          <animate attributeName="stroke-dashoffset" values="0;1000" dur="25s" repeatCount="indefinite" />
-        </path>
-        <path d="M 200,-50 Q 400,300 800,250 T 1400,600" stroke="rgba(59, 130, 246, 0.5)" strokeWidth="1.2" strokeDasharray="8 8">
-          <animate attributeName="stroke-dashoffset" values="1000;0" dur="20s" repeatCount="indefinite" />
-        </path>
-      </svg>
-
-      {/* Floating active neural data points */}
-      {[...Array(16)].map((_, i) => (
-        <motion.div
-          key={i}
-          className="absolute rounded-full pointer-events-none"
-          style={{
-            width: Math.random() * 4 + 2 + "px",
-            height: Math.random() * 4 + 2 + "px",
-            backgroundColor: i % 2 === 0 ? "#22d3ee" : "#a855f7",
-            left: Math.random() * 90 + 5 + "%",
-            top: Math.random() * 90 + 5 + "%",
-            opacity: Math.random() * 0.4 + 0.1,
-            filter: "blur(0.5px)",
-            boxShadow: i % 2 === 0 ? "0 0 10px #22d3ee" : "0 0 10px #a855f7",
-          }}
-          animate={{
-            y: [0, Math.random() * -100 - 40, 0],
-            x: [0, Math.random() * 60 - 30, 0],
-            opacity: [0.1, 0.6, 0.1],
-          }}
-          transition={{
-            duration: Math.random() * 12 + 12,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        />
-      ))}
+      <div className="absolute -top-1/4 -left-1/4 w-[600px] h-[600px] bg-cyan-500/5 rounded-full blur-[150px] pointer-events-none" />
+      <div className="absolute -bottom-1/4 -right-1/4 w-[700px] h-[700px] bg-purple-600/5 rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/3 w-[300px] h-[300px] bg-indigo-500/3 rounded-full blur-[100px] pointer-events-none" />
     </div>
   );
 }
 
-// ================= HOLOGRAPHIC COMPANY BADGE =================
-function LogoCommandCenter() {
-  const badgeRef = useRef(null);
-  const [rotateX, setRotateX] = useState(0);
-  const [rotateY, setRotateY] = useState(0);
-  const [isHovered, setIsHovered] = useState(false);
-
-  const handleMouseMove = (e) => {
-    if (!badgeRef.current) return;
-    const rect = badgeRef.current.getBoundingClientRect();
-    const width = rect.width;
-    const height = rect.height;
-    const mouseX = e.clientX - rect.left - width / 2;
-    const mouseY = e.clientY - rect.top - height / 2;
-
-    // Smooth 3D tilt tracking (max 6 degrees)
-    setRotateX((mouseY / (height / 2)) * -6);
-    setRotateY((mouseX / (width / 2)) * 6);
-  };
-
-  const handleMouseLeave = () => {
-    setRotateX(0);
-    setRotateY(0);
-    setIsHovered(false);
-  };
-
-  return (
-    <div
-      className="perspective-1000 mb-4"
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      onMouseEnter={() => setIsHovered(true)}
-    >
-      <motion.div
-        ref={badgeRef}
-        animate={{
-          rotateX: isHovered ? rotateX : 0,
-          rotateY: isHovered ? rotateY : 0,
-          scale: isHovered ? 1.02 : 1,
-        }}
-        transition={{ type: "spring", stiffness: 200, damping: 20 }}
-        className="relative group p-4 rounded-[16px] bg-[#0c1938]/40 border border-cyan-500/15 backdrop-blur-2xl shadow-[0_20px_50px_rgba(6,182,212,0.1)] overflow-hidden"
-      >
-        {/* Holographic Light Sweep overlay */}
-        <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-cyan-400/10 to-transparent translate-x-[-150%] group-hover:translate-x-[150%] transition-transform duration-1000 ease-out" />
-
-        {/* Moving dynamic particle spots */}
-        {isHovered && (
-          <>
-            <motion.div
-              className="absolute w-2 h-2 rounded-full bg-cyan-400 blur-[2px]"
-              animate={{ x: [10, 200, 50], y: [10, 80, 20], opacity: [0, 0.8, 0] }}
-              transition={{ duration: 3, repeat: Infinity }}
-            />
-            <motion.div
-              className="absolute w-2 h-2 rounded-full bg-purple-500 blur-[2px]"
-              animate={{ x: [200, 30, 150], y: [80, 10, 90], opacity: [0, 0.8, 0] }}
-              transition={{ duration: 3.5, repeat: Infinity, delay: 0.5 }}
-            />
-          </>
-        )}
-
-        {/* Ambient neon aura ring */}
-        <div className="absolute -inset-1 rounded-[16px] bg-gradient-to-r from-cyan-500 to-purple-600 opacity-0 group-hover:opacity-10 transition-opacity duration-500 blur-md pointer-events-none" />
-
-        {/* Logo Text container */}
-        <div className="relative z-10">
-          <h2 className="text-xl md:text-2xl font-extrabold tracking-tight bg-gradient-to-r from-cyan-400 via-sky-200 to-purple-400 bg-clip-text text-transparent">
-            LNRS Technologies
-          </h2>
-
-          <p className="mt-2 text-slate-400 leading-relaxed text-xs md:text-sm font-normal">
-            Engineering intelligent digital ecosystems, enterprise AI infrastructures, and scalable cloud solutions for modern businesses.
-          </p>
-        </div>
-      </motion.div>
-    </div>
-  );
-}
+// Removed unused LogoCommandCenter
 // ================= MAGNETIC NAVIGATION LINKS =================
 function MagneticNavLink({ href, onClick, children }) {
   const ref = useRef(null);
@@ -202,124 +81,103 @@ function MagneticNavLink({ href, onClick, children }) {
 }
 
 // ================= CO-BRANDED SOCIAL PORTAL NODE =================
-function SocialPortalNode({ href, icon: Icon, label, color, glow }) {
+function SocialPortalNode({ href, icon: Icon, label, brandColor }) {
   const [hovered, setHovered] = useState(false);
+  const [rippling, setRippling] = useState(false);
+
+  const handleClick = () => {
+    setRippling(true);
+  };
 
   return (
     <a
       href={href}
+      target="_blank"
+      rel="noopener noreferrer"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="relative w-12 h-12 rounded-full flex items-center justify-center bg-slate-900/60 border border-white/10 hover:border-cyan-400/50 transition-all duration-500 overflow-visible group"
+      onClick={handleClick}
+      className="relative w-11 h-11 rounded-full flex items-center justify-center bg-[#0d1b3e] border transition-all duration-300 overflow-visible group"
+      style={{
+        borderColor: hovered ? brandColor : "rgba(255, 255, 255, 0.1)"
+      }}
       aria-label={label}
     >
-      {/* Concentric expanding ripples */}
+      {/* Concentric expanding ripples - triggers ONLY when clicked */}
       <AnimatePresence>
-        {hovered && (
-          <>
-            <motion.span
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1.4, opacity: [0, 0.5, 0] }}
-              exit={{ scale: 1.6, opacity: 0 }}
-              transition={{ repeat: Infinity, duration: 1.5, ease: "easeOut" }}
-              className={`absolute inset-0 rounded-full border border-cyan-400 pointer-events-none ${glow}`}
-            />
-            <motion.span
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1.8, opacity: [0, 0.25, 0] }}
-              exit={{ scale: 2.0, opacity: 0 }}
-              transition={{ repeat: Infinity, duration: 1.8, ease: "easeOut", delay: 0.3 }}
-              className="absolute inset-0 rounded-full border border-purple-500 pointer-events-none"
-            />
-          </>
+        {rippling && (
+          <motion.span
+            initial={{ scale: 0.9, opacity: 0.8 }}
+            animate={{ scale: 1.6, opacity: 0 }}
+            exit={{ scale: 1.8, opacity: 0 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+            style={{ borderColor: brandColor }}
+            className="absolute inset-0 rounded-full border-2 pointer-events-none"
+            onAnimationComplete={() => setRippling(false)}
+          />
         )}
       </AnimatePresence>
 
       {/* Ambient hover color glow background */}
-      <div className={`absolute inset-0 rounded-full opacity-0 group-hover:opacity-20 transition-opacity duration-300 blur-[8px] ${color}`} />
+      <div 
+        className="absolute inset-0 rounded-full transition-opacity duration-300 blur-[6px] pointer-events-none"
+        style={{
+          backgroundColor: brandColor,
+          opacity: hovered ? 0.15 : 0
+        }}
+      />
 
       {/* Social Icon with spring bounce */}
       <motion.div
-        animate={hovered ? { scale: 1.15, rotate: [0, -10, 10, 0] } : { scale: 1, rotate: 0 }}
-        transition={{ type: "spring", stiffness: 350, damping: 10 }}
-        className="text-slate-300 group-hover:text-cyan-300 relative z-20 text-lg"
+        animate={hovered ? { scale: 1.15, rotate: [0, -8, 8, 0] } : { scale: 1, rotate: 0 }}
+        transition={{ type: "spring", stiffness: 350, damping: 12 }}
+        className="relative z-20 text-base transition-colors duration-300"
+        style={{
+          color: hovered ? brandColor : "#cbd5e1"
+        }}
       >
         <Icon />
       </motion.div>
     </a>
   );
 }
-
-const TERMINAL_PHRASES = [
-  "Powered by Intelligence.",
-  "Building the Future Through AI.",
-  "Connecting Ecosystems Globally."
-];
-
 // ================= FUTURISTIC CONSOLE TERMINAL ENDBAR =================
 function EndingReveal() {
-  const [currentText, setCurrentText] = useState("");
-  const [phraseIdx, setPhraseIdx] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [speed, setSpeed] = useState(100);
-
-  useEffect(() => {
-    let timer;
-    const fullText = TERMINAL_PHRASES[phraseIdx];
-
-    const tick = () => {
-      if (!isDeleting) {
-        // Typing
-        setCurrentText(fullText.substring(0, currentText.length + 1));
-        setSpeed(80);
-
-        if (currentText === fullText) {
-          // Completed, wait before deleting
-          setSpeed(3000);
-          setIsDeleting(true);
-        }
-      } else {
-        // Deleting
-        setCurrentText(fullText.substring(0, currentText.length - 1));
-        setSpeed(40);
-
-        if (currentText === "") {
-          setIsDeleting(false);
-          setPhraseIdx((prev) => (prev + 1) % TERMINAL_PHRASES.length);
-          setSpeed(500);
-        }
-      }
-    };
-
-    timer = setTimeout(tick, speed);
-    return () => clearTimeout(timer);
-  }, [currentText, isDeleting, phraseIdx, speed]);
-
   return (
-    <div className="relative py-4 md:py-5 border-t border-cyan-500/10 flex flex-col md:flex-row items-center justify-between gap-4 z-10">
+    <div className="relative py-4 md:py-5 border-t border-cyan-500/10 flex items-center justify-center z-10">
       {/* Light sweep animation line */}
       <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-cyan-500 to-transparent opacity-30 animate-[sweepLine_3s_ease-in-out_infinite]" />
 
-      <div className="text-slate-500 text-xs font-mono tracking-wider text-center md:text-left flex flex-col gap-1">
+      <div className="text-slate-500 text-xs font-mono tracking-wider text-center flex flex-col gap-1">
         <span className="text-slate-400 font-semibold tracking-widest">&copy; 2024 LNRS Technologies.</span>
         <span className="text-slate-600 text-[10px]">Engineered With Innovation In Hyderabad, India.</span>
-      </div>
-
-      {/* Terminal Typing Simulation */}
-      <div className="flex items-center gap-3 bg-slate-950/80 px-4 py-1.5 rounded-full border border-cyan-500/10 font-mono text-xs text-cyan-400/90 shadow-[inset_0_1px_4px_rgba(0,0,0,0.8)] relative overflow-hidden group">
-        <FaTerminal className="text-cyan-500/60 flex-shrink-0" />
-        <span className="tracking-wide">
-          {currentText}
-          <span className="inline-block w-1.5 h-3.5 ml-1 bg-cyan-400 animate-pulse align-middle" />
-        </span>
       </div>
     </div>
   );
 }
 
-// ================= CORE ECOSYSTEM FOOTER MODULE =================
 function FooterSection({ onNavigateSection = () => { } }) {
   const [openModal, setOpenModal] = useState(null);
+  const [openFaqIdx, setOpenFaqIdx] = useState(null);
+
+  useEffect(() => {
+    if (openModal) {
+      document.body.style.overflow = "hidden";
+      document.documentElement.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
+    };
+  }, [openModal]);
+
+  const handleOpenModal = (modalType) => {
+    setOpenFaqIdx(null);
+    setOpenModal(modalType);
+  };
 
   return (
     <footer className="relative bg-[#071126] text-white overflow-hidden border-t border-slate-900">
@@ -337,6 +195,19 @@ function FooterSection({ onNavigateSection = () => { } }) {
         .perspective-1000 {
           perspective: 1000px;
         }
+        .custom-modal-scrollbar::-webkit-scrollbar {
+          width: 6px;
+        }
+        .custom-modal-scrollbar::-webkit-scrollbar-track {
+          background: transparent;
+        }
+        .custom-modal-scrollbar::-webkit-scrollbar-thumb {
+          background: rgba(6, 182, 212, 0.18);
+          border-radius: 9999px;
+        }
+        .custom-modal-scrollbar::-webkit-scrollbar-thumb:hover {
+          background: rgba(6, 182, 212, 0.4);
+        }
       `}} />
 
       {/* Computational particle & lines canvas */}
@@ -348,33 +219,41 @@ function FooterSection({ onNavigateSection = () => { } }) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-6 mb-8 items-start">
 
           {/* COLUMN 1: BRAND PLATFORM */}
-          <div className="lg:col-span-4">
-            <LogoCommandCenter />
+          <div className="lg:col-span-4 flex items-start justify-start py-2">
+            <img
+              src="/images/lnrs logo.png"
+              alt="LNRS Technologies"
+              loading="lazy"
+              className="h-16 md:h-20 w-auto object-contain opacity-95 hover:opacity-100 transition-opacity duration-300"
+            />
           </div>
 
-          {/* COLUMN 2: QUICK NAVIGATION */}
-          <div className="lg:col-span-2 lg:pl-4">
-            <h3 className="text-sm md:text-base font-bold tracking-widest text-slate-100 border-l-2 border-cyan-500 pl-3 mb-3 font-mono uppercase">
-              Quick Links
-            </h3>
-            <div className="flex flex-col gap-2">
-              <MagneticNavLink onClick={() => onNavigateSection("home")}>Home</MagneticNavLink>
-              <MagneticNavLink onClick={() => onNavigateSection("about")}>About</MagneticNavLink>
-              <MagneticNavLink onClick={() => onNavigateSection("services")}>Services</MagneticNavLink>
-              <MagneticNavLink onClick={() => onNavigateSection("partners")}>Partners</MagneticNavLink>
-              <MagneticNavLink onClick={() => onNavigateSection("contact")}>Contact</MagneticNavLink>
+          {/* Responsive grid wrapper for side-by-side layouts on mobile viewports */}
+          <div className="grid grid-cols-2 gap-4 lg:col-span-4 lg:grid-cols-4 lg:p-0 md:contents">
+            {/* COLUMN 2: QUICK NAVIGATION */}
+            <div className="lg:col-span-2 lg:pl-4">
+              <h3 className="text-sm md:text-base font-bold tracking-widest text-slate-100 border-l-2 border-cyan-500 pl-3 mb-3 font-mono uppercase">
+                Quick Links
+              </h3>
+              <div className="flex flex-col gap-2">
+                <MagneticNavLink onClick={() => onNavigateSection("home")}>Home</MagneticNavLink>
+                <MagneticNavLink onClick={() => onNavigateSection("about")}>About</MagneticNavLink>
+                <MagneticNavLink onClick={() => onNavigateSection("services")}>Services</MagneticNavLink>
+                <MagneticNavLink onClick={() => onNavigateSection("partners")}>Partners</MagneticNavLink>
+                <MagneticNavLink onClick={() => onNavigateSection("contact")}>Contact</MagneticNavLink>
+              </div>
             </div>
-          </div>
 
-          {/* COLUMN 3: CORPORATE RESOURCES */}
-          <div className="lg:col-span-2 lg:pl-4">
-            <h3 className="text-sm md:text-base font-bold tracking-widest text-slate-100 border-l-2 border-cyan-500 pl-3 mb-3 font-mono uppercase">
-              Resources
-            </h3>
-            <div className="flex flex-col gap-2">
-              <MagneticNavLink onClick={() => setOpenModal("faq")}>FAQ</MagneticNavLink>
-              <MagneticNavLink onClick={() => setOpenModal("terms")}>Terms & Conditions</MagneticNavLink>
-              <MagneticNavLink onClick={() => setOpenModal("privacy")}>Privacy Policy</MagneticNavLink>
+            {/* COLUMN 3: CORPORATE RESOURCES */}
+            <div className="lg:col-span-2 lg:pl-4">
+              <h3 className="text-sm md:text-base font-bold tracking-widest text-slate-100 border-l-2 border-cyan-500 pl-3 mb-3 font-mono uppercase">
+                Resources
+              </h3>
+              <div className="flex flex-col gap-2">
+                <MagneticNavLink onClick={() => handleOpenModal("faq")}>FAQ</MagneticNavLink>
+                <MagneticNavLink onClick={() => handleOpenModal("terms")}>Terms & Conditions</MagneticNavLink>
+                <MagneticNavLink onClick={() => handleOpenModal("privacy")}>Privacy Policy</MagneticNavLink>
+              </div>
             </div>
           </div>
 
@@ -403,10 +282,9 @@ function FooterSection({ onNavigateSection = () => { } }) {
 
             {/* Social communication portals */}
             <div className="flex flex-wrap gap-3">
-              <SocialPortalNode href="https://facebook.com" icon={FaFacebookF} label="Facebook" color="bg-blue-600" glow="shadow-[0_0_12px_rgba(59,130,246,0.5)]" />
-              <SocialPortalNode href="https://linkedin.com" icon={FaLinkedinIn} label="LinkedIn" color="bg-cyan-600" glow="shadow-[0_0_12px_rgba(6,182,212,0.5)]" />
-              <SocialPortalNode href="https://instagram.com" icon={FaInstagram} label="Instagram" color="bg-pink-600" glow="shadow-[0_0_12px_rgba(236,72,153,0.5)]" />
-              {/* <SocialPortalNode href="https://github.com" icon={FaGithub} label="GitHub" color="bg-slate-700" glow="shadow-[0_0_12px_rgba(100,116,139,0.5)]" /> */}
+              <SocialPortalNode href="https://facebook.com" icon={FaFacebookF} label="Facebook" brandColor="#1877f2" />
+              <SocialPortalNode href="https://linkedin.com" icon={FaLinkedinIn} label="LinkedIn" brandColor="#0a66c2" />
+              <SocialPortalNode href="https://instagram.com" icon={FaInstagram} label="Instagram" brandColor="#e1306c" />
             </div>
           </div>
 
@@ -423,122 +301,220 @@ function FooterSection({ onNavigateSection = () => { } }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/85 backdrop-blur-md z-[9999] flex items-center justify-center px-4 overflow-y-auto"
+            className="fixed inset-0 bg-black/85 backdrop-blur-md z-[9999] flex items-center justify-center px-4 overflow-y-auto touch-none"
           >
             <motion.div
               initial={{ scale: 0.9, y: 30, opacity: 0 }}
               animate={{ scale: 1, y: 0, opacity: 1 }}
               exit={{ scale: 0.9, y: 30, opacity: 0 }}
               transition={{ type: "spring", damping: 25, stiffness: 220 }}
-              className="bg-[#050b18]/95 text-slate-100 max-w-3xl w-full rounded-[24px] border border-cyan-500/20 p-8 md:p-12 relative shadow-[0_0_60px_rgba(6,182,212,0.15)] my-10 max-h-[90vh] overflow-y-auto"
+              className="bg-white text-slate-900 max-w-2xl w-full rounded-none border border-slate-200 p-6 md:p-8 relative shadow-2xl my-10 max-h-[90vh] overflow-y-auto overflow-x-hidden custom-modal-scrollbar z-10 text-left font-sans overscroll-contain"
             >
-              {/* Luxury Tech close button */}
-              <button
-                onClick={() => setOpenModal(null)}
-                className="absolute top-4 right-4 md:top-6 md:right-6 w-10 h-10 rounded-full bg-slate-900 border border-white/10 text-slate-400 hover:text-cyan-400 hover:border-cyan-400/50 flex items-center justify-center transition-all duration-300 focus:outline-none font-semibold text-lg"
-              >
-                ✕
-              </button>
+              {/* Close Button wrapper */}
+              <div className="relative z-20 font-sans">
+                {/* Luxury Tech close button */}
+                <button
+                  onClick={() => handleOpenModal(null)}
+                  className="absolute -top-3 -right-3 w-8 h-8 rounded-none bg-slate-950 hover:bg-slate-800 text-white border-none flex items-center justify-center transition-all duration-300 focus:outline-none font-semibold text-base cursor-pointer shadow-md"
+                >
+                  ✕
+                </button>
+              </div>
 
-              {/* MODAL: FAQ */}
-              {openModal === "faq" && (
-                <div>
-                  <div className="flex items-center gap-3 mb-6">
-                    <span className="uppercase tracking-[0.25em] text-cyan-400 font-mono text-xs md:text-sm bg-cyan-950/40 px-3 py-1 rounded-full border border-cyan-500/20">
-                      Support Terminal
-                    </span>
+              {/* Modal Content */}
+              <div className="relative z-10">
+
+                {/* MODAL: FAQ */}
+                {openModal === "faq" && (
+                  <div>
+                    <div className="flex items-center gap-3 mb-5">
+                      <span className="uppercase tracking-[0.25em] text-blue-600 font-mono text-[10px] md:text-xs bg-blue-50 px-2.5 py-0.5 rounded-none border border-blue-200">
+                        Support Terminal
+                      </span>
+                    </div>
+
+                    <h2 className="text-xl md:text-2xl font-extrabold tracking-tight mb-5 text-slate-950 font-sans">
+                      Frequently Asked Questions
+                    </h2>
+
+                    <div className="space-y-3.5 font-sans">
+                      {[
+                        {
+                          q: "What services does LNRS provide?",
+                          type: "badges",
+                          tags: ["AI & Machine Learning", "Web Development", "Cloud Solutions", "DevOps & CI/CD", "Salesforce CRM", "Cybersecurity", "Data Analytics"],
+                          color: "bg-cyan-500/10 border-cyan-500/20 text-cyan-400",
+                          desc: "LNRS Technologies specializes in digital transformation through state-of-the-art software development and IT consultation:"
+                        },
+                        {
+                          q: "Do you provide internships?",
+                          type: "bullets",
+                          bullets: [
+                            { label: "Real-world Experience", val: "Work on live customer environments alongside senior software engineering leads." },
+                            { label: "Modern Stack Training", val: "Master React, Next.js, Node.js, Cloud architectures, and artificial intelligence toolsets." },
+                            { label: "Placement Pathways", val: "Outstanding student engineers receive priority consideration for full-time corporate hires." }
+                          ],
+                          desc: "Yes, we run structured, project-driven internship programs designed to build industry-ready technical talents:"
+                        },
+                        {
+                          q: "Which technologies does LNRS use?",
+                          type: "badges",
+                          tags: ["React", "Next.js", "Node.js", "Python", "TensorFlow", "PyTorch", "AWS", "Azure", "Salesforce", "Docker", "Kubernetes", "MongoDB"],
+                          color: "bg-indigo-500/10 border-indigo-500/20 text-indigo-400",
+                          desc: "We leverage an enterprise-grade technology matrix optimized for performance, robust security, and rapid scalability:"
+                        },
+                        {
+                          q: "How can enterprises collaborate with LNRS?",
+                          type: "steps",
+                          steps: [
+                            { num: "01", title: "Consultation", info: "Align scope & requirements" },
+                            { num: "02", title: "Architecture", info: "Design system blueprint" },
+                            { num: "03", title: "Sprints", info: "Agile software builds" },
+                            { num: "04", title: "Delivery", info: "Deployment & active scale" }
+                          ],
+                          desc: "We partner with startups, SMEs, and large organizations using a streamlined four-phase development lifecycle:"
+                        },
+                      ].map((item, index) => {
+                        const isOpen = openFaqIdx === index;
+                        return (
+                          <div
+                            key={index}
+                            className={`relative border rounded-none transition-all duration-300 overflow-hidden ${
+                              isOpen 
+                                ? "bg-white border-slate-200 shadow-md pl-1" 
+                                : "bg-slate-50/50 border-slate-200/70 hover:border-cyan-500/50"
+                            }`}
+                          >
+                            {/* Left Brand Highlight Accent Bar */}
+                            {isOpen && (
+                              <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-gradient-to-b from-cyan-400 via-sky-500 to-indigo-600" />
+                            )}
+
+                            <button
+                              onClick={() => setOpenFaqIdx(isOpen ? null : index)}
+                              className="w-full flex items-center justify-between p-4 text-left focus:outline-none cursor-pointer"
+                            >
+                              <span className="text-xs md:text-sm font-bold tracking-tight text-slate-900 font-sans">
+                                {item.q}
+                              </span>
+                              <motion.span
+                                animate={{ rotate: isOpen ? 135 : 0 }}
+                                transition={{ duration: 0.3 }}
+                                className="text-lg font-mono leading-none text-slate-500 hover:text-cyan-500"
+                              >
+                                +
+                              </motion.span>
+                            </button>
+                            
+                            <AnimatePresence initial={false}>
+                              {isOpen && (
+                                <motion.div
+                                  initial={{ height: 0, opacity: 0 }}
+                                  animate={{ height: "auto", opacity: 1 }}
+                                  exit={{ height: 0, opacity: 0 }}
+                                  transition={{ duration: 0.3, ease: "easeInOut" }}
+                                >
+                                  <div className="px-4 pb-4 leading-relaxed text-[11px] md:text-xs border-t border-slate-100 pt-3 text-slate-600 font-sans">
+                                    <p className="mb-2.5 text-slate-700 font-medium font-sans">{item.desc}</p>
+                                    
+                                    {/* Render dynamic badge grids */}
+                                    {item.type === "badges" && (
+                                      <div className="flex flex-wrap gap-1.5 mt-2.5">
+                                        {item.tags.map((tag, tIdx) => (
+                                          <span key={tIdx} className="text-[9px] font-semibold px-2 py-0.5 rounded-none font-mono border bg-slate-50 border-slate-200 text-slate-700">
+                                            {tag}
+                                          </span>
+                                        ))}
+                                      </div>
+                                    )}
+
+                                    {/* Render dynamic bullet sections */}
+                                    {item.type === "bullets" && (
+                                      <ul className="space-y-2 mt-2.5 font-sans">
+                                        {item.bullets.map((bul, bIdx) => (
+                                          <li key={bIdx} className="flex items-start gap-2">
+                                            <span className="text-cyan-500 text-[9px] mt-1 shrink-0">⚡</span>
+                                            <span className="text-slate-650 font-sans">
+                                              <strong className="text-slate-900 font-sans">{bul.label}:</strong> {bul.val}
+                                            </span>
+                                          </li>
+                                        ))}
+                                      </ul>
+                                    )}
+
+                                    {/* Render dynamic process steps */}
+                                    {item.type === "steps" && (
+                                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-2.5">
+                                        {item.steps.map((st, sIdx) => (
+                                          <div key={sIdx} className="p-2.5 rounded-none flex flex-col gap-0.5 border bg-slate-50 border-slate-200 text-slate-900 font-sans">
+                                            <span className="text-[9px] font-mono font-bold text-blue-600">{st.num}</span>
+                                            <span className="text-[11px] font-semibold text-slate-950 font-sans leading-tight">{st.title}</span>
+                                            <span className="text-[9px] leading-tight text-slate-500 font-sans">{st.info}</span>
+                                          </div>
+                                        ))}
+                                      </div>
+                                    )}
+                                    
+                                  </div>
+                                </motion.div>
+                              )}
+                            </AnimatePresence>
+                          </div>
+                        );
+                      })}
+                    </div>
                   </div>
+                )}
 
-                  <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-8 bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
-                    Frequently Asked Questions
-                  </h2>
+                {/* MODAL: TERMS */}
+                {openModal === "terms" && (
+                  <div>
+                    <div className="flex items-center gap-3 mb-4">
+                      <span className="uppercase tracking-[0.25em] text-blue-600 font-mono text-[10px] md:text-xs bg-blue-50 px-2.5 py-0.5 rounded-none border border-blue-200">
+                        Legal Gateway
+                      </span>
+                    </div>
 
-                  <div className="space-y-4">
-                    {[
-                      {
-                        q: "What services does LNRS provide?",
-                        a: "LNRS Technologies specializes in AI Engineering, Cloud Solutions, Enterprise Platforms, Salesforce Services, and Full Stack Development.",
-                      },
-                      {
-                        q: "Do you provide internships?",
-                        a: "Yes. We provide internships, live projects, industrial training, and real-world development exposure.",
-                      },
-                      {
-                        q: "Which technologies does LNRS use?",
-                        a: "We work with React, Node.js, AI Platforms, Salesforce, Azure, AWS, and Enterprise Automation Systems.",
-                      },
-                      {
-                        q: "How can enterprises collaborate with LNRS?",
-                        a: "Enterprises can partner with LNRS for digital transformation and scalable AI ecosystems.",
-                      },
-                    ].map((item, index) => (
-                      <details
-                        key={index}
-                        className="group border border-cyan-500/10 rounded-xl bg-slate-950/40 p-5 cursor-pointer hover:border-cyan-500/35 transition-colors duration-300"
-                      >
-                        <summary className="flex items-center justify-between list-none text-base md:text-lg font-bold text-slate-200">
-                          {item.q}
-                          <span className="text-cyan-400 group-open:rotate-45 transition-transform duration-300 text-xl font-mono">
-                            +
-                          </span>
-                        </summary>
-                        <p className="mt-3 text-slate-400 leading-relaxed text-sm md:text-base border-t border-cyan-500/5 pt-3">
-                          {item.a}
-                        </p>
-                      </details>
-                    ))}
+                    <h2 className="text-xl md:text-2xl font-extrabold tracking-tight mb-5 text-slate-950 font-sans">
+                      Terms & Conditions
+                    </h2>
+
+                    <div className="space-y-3.5 text-slate-650 leading-relaxed text-xs md:text-sm font-normal font-sans">
+                      <p>
+                        Welcome to the LNRS Technologies digital core. By accessing our services, platforms, and AI-driven systems, you agree to comply with enterprise security measures, data compliance rules, and ethical computing guidelines.
+                      </p>
+                      <p>
+                        All intellectual property related to our proprietary neural networks, digital architectures, and automation schemes remains the exclusive property of LNRS Technologies. Unauthorized copying, crawling, or modeling of our infrastructure is strictly prohibited.
+                      </p>
+                    </div>
                   </div>
-                </div>
-              )}
+                )}
 
-              {/* MODAL: TERMS */}
-              {openModal === "terms" && (
-                <div>
-                  <div className="flex items-center gap-3 mb-6">
-                    <span className="uppercase tracking-[0.25em] text-cyan-400 font-mono text-xs md:text-sm bg-cyan-950/40 px-3 py-1 rounded-full border border-cyan-500/20">
-                      Legal Gateway
-                    </span>
+                {/* MODAL: PRIVACY */}
+                {openModal === "privacy" && (
+                  <div>
+                    <div className="flex items-center gap-3 mb-4">
+                      <span className="uppercase tracking-[0.25em] text-blue-600 font-mono text-[10px] md:text-xs bg-blue-50 px-2.5 py-0.5 rounded-none border border-blue-200">
+                        Secured Tunnel
+                      </span>
+                    </div>
+
+                    <h2 className="text-xl md:text-2xl font-extrabold tracking-tight mb-5 text-slate-950 font-sans">
+                      Privacy Policy
+                    </h2>
+
+                    <div className="space-y-3.5 text-slate-650 leading-relaxed text-xs md:text-sm font-normal font-sans">
+                      <p>
+                        LNRS Technologies operates secure, end-to-end encrypted networks to handle metadata, enterprise systems, and collaboration profiles.
+                      </p>
+                      <p>
+                        We comply with international data security standards, including GDPR and local corporate security regulations, guaranteeing that no telemetry, training sets, or operational logs are shared with unverified third parties without express, tokenized consent.
+                      </p>
+                    </div>
                   </div>
+                )}
 
-                  <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-8 bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
-                    Terms & Conditions
-                  </h2>
-
-                  <div className="space-y-6 text-slate-300 leading-relaxed text-sm md:text-base font-normal">
-                    <p>
-                      Welcome to the LNRS Technologies digital core. By accessing our services, platforms, and AI-driven systems, you agree to comply with enterprise security measures, data compliance rules, and ethical computing guidelines.
-                    </p>
-                    <p>
-                      All intellectual property related to our proprietary neural networks, digital architectures, and automation schemes remains the exclusive property of LNRS Technologies. Unauthorized copying, crawling, or modeling of our infrastructure is strictly prohibited.
-                    </p>
-                  </div>
-                </div>
-              )}
-
-              {/* MODAL: PRIVACY */}
-              {openModal === "privacy" && (
-                <div>
-                  <div className="flex items-center gap-3 mb-6">
-                    <span className="uppercase tracking-[0.25em] text-cyan-400 font-mono text-xs md:text-sm bg-cyan-950/40 px-3 py-1 rounded-full border border-cyan-500/20">
-                      Secured Tunnel
-                    </span>
-                  </div>
-
-                  <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-8 bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
-                    Privacy Policy
-                  </h2>
-
-                  <div className="space-y-6 text-slate-300 leading-relaxed text-sm md:text-base font-normal">
-                    <p>
-                      LNRS Technologies operates secure, end-to-end encrypted networks to handle metadata, enterprise systems, and collaboration profiles.
-                    </p>
-                    <p>
-                      We comply with international data security standards, including GDPR and local corporate security regulations, guaranteeing that no telemetry, training sets, or operational logs are shared with unverified third parties without express, tokenized consent.
-                    </p>
-                  </div>
-                </div>
-              )}
-
+              </div>
             </motion.div>
           </motion.div>
         )}

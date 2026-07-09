@@ -1,598 +1,655 @@
 export const translations = {
-
-  /* ================= ENGLISH ================= */
-
   en: {
-
     nav: {
       home: "Home",
       services: "Services",
       about: "About",
       partners: "Partners",
       contact: "Contact",
+      apply: "Apply",
     },
-
     hero: {
-      slides: [
-        {
-          subtitle: "REVOLUTIONIZE YOUR WORLD",
-          title: "Innovative Solutions For A Seamless Digital Future",
-        },
-
-        {
-          subtitle: "EMBRACE THE FUTURE",
-          title: "Unlocking Boundless Possibilities With Cutting Edge Technology",
-        },
-
-        {
-          subtitle: "WHERE INNOVATION MEETS EXECUTION",
-          title: "Empowering Businesses With Next Gen AI Solutions",
-        },
-      ],
+      tag: "AI-POWERED SOFTWARE SOLUTIONS",
+      titlePart1: "Intelligent Solutions. Real ",
+      titlePart2: "Business Impact.",
+      description: "LNRS Technologies is a leading software development and IT services company delivering innovative, scalable, and secure solutions that empower businesses to grow and transform.",
+      exploreBtn: "Explore Our Services",
+      talkBtn: "Let's Talk",
+      storyBtn: "Watch Our Story",
+      features: [
+        { title: "AI & Automation", desc: "Build intelligent and future-ready solutions" },
+        { title: "Cloud & DevOps", desc: "Accelerate with secure and scalable cloud" },
+        { title: "Data & Analytics", desc: "Drive decisions with real-time insights" },
+        { title: "Cybersecurity", desc: "Protect what matters most, always" }
+      ]
     },
-
     innovation: {
       tag: "Empowering Future Talents",
-
-      title: "AI-Powered EdTech Ecosystem.",
-
+      title: "About Us",
       description:
-        "LNRS Technologies is a cutting-edge educational ecosystem preparing next-generation professionals for careers in Artificial Intelligence, Software Development, Cloud Computing, Cybersecurity, Data Science, and digital innovation.",
+        `LNRS Technologies is a trusted software development and IT services company helping organizations accelerate digital transformation through innovative technology. Our expertise spans Artificial Intelligence, Custom Software Development, Enterprise Applications, Cloud Solutions, DevOps, Cybersecurity, Data Engineering, UI/UX Design, and IT Consulting.
 
+We partner with startups, SMEs, and enterprises to build secure, scalable, and future-ready digital solutions that solve real business challenges.`,
       button: "Explore Our Programs",
-
-      skilled: "Learning Programs",
-
-      ecosystem: "Student Community",
-
-      infrastructure: "AI Learning Assistant",
-    },
-
-    services: {
-      heading: "What We Offer",
-
-      title: "Engineering Modern Digital Experiences.",
-
-      learnMore: "Learn More",
-
-      technologies: "Technologies",
-
-      workflow: "Workflow",
-
-      cards: [
-        {
-          title: "Data & AI Engineering",
-
-          short:
-            "Intelligent AI-powered systems for automation and analytics.",
-
-          description:
-            "We develop advanced AI solutions including automation systems, recommendation engines, predictive analytics, and enterprise AI integrations.",
-
-          technologies: [
-            "Python",
-            "OpenAI",
-            "TensorFlow",
-            "Machine Learning",
-          ],
-
-          process:
-            "Research → Model Training → Integration → Optimization",
-        },
-
-        {
-          title: "Website Development",
-
-          short:
-            "Modern responsive websites with scalable architecture.",
-
-          description:
-            "We build enterprise-grade responsive websites using modern frontend and backend technologies with performance optimization and scalability.",
-
-          technologies: [
-            "React",
-            "Tailwind CSS",
-            "Node.js",
-            "MongoDB",
-          ],
-
-          process:
-            "Planning → UI Design → Development → Testing → Deployment",
-        },
-
-        {
-          title: "Cloud Services",
-
-          short:
-            "Secure scalable cloud infrastructure and deployment systems.",
-
-          description:
-            "Deploy scalable cloud ecosystems with monitoring, security, automation, and enterprise reliability.",
-
-          technologies: [
-            "AWS",
-            "Azure",
-            "Docker",
-            "Kubernetes",
-          ],
-
-          process:
-            "Infrastructure Setup → Deployment → Monitoring → Scaling",
-        },
-
-        {
-          title: "UI/UX Designing",
-
-          short:
-            "Beautiful modern interfaces focused on user experience.",
-
-          description:
-            "We design futuristic user interfaces with modern design systems and seamless experiences.",
-
-          technologies: [
-            "Figma",
-            "Adobe XD",
-            "Framer",
-            "UI Systems",
-          ],
-
-          process:
-            "Research → Wireframes → Design → Prototyping",
-        },
-
-        {
-          title: "Digital Marketing",
-
-          short:
-            "Grow your brand using performance-driven marketing strategies.",
-
-          description:
-            "We create digital campaigns, SEO strategies, branding systems, and social media growth strategies.",
-
-          technologies: [
-            "SEO",
-            "Google Ads",
-            "Meta Ads",
-            "Analytics",
-          ],
-
-          process:
-            "Strategy → Campaign → Optimization → Growth",
-        },
-
-        {
-          title: "Full Stack Development",
-
-          short:
-            "End-to-end scalable application development solutions.",
-
-          description:
-            "Complete frontend and backend enterprise application development with modern architectures.",
-
-          technologies: [
-            "React",
-            "Node.js",
-            "Express",
-            "MongoDB",
-          ],
-
-          process:
-            "Architecture → Development → APIs → Deployment",
-        },
-      ],
-    },
-
-    partners: {
-      tag: "Global Ecosystem",
-
-      title: "Trusted Technology Partnerships.",
-    },
-
-    contact: {
-      tag: "Start Your Journey",
-
-      title: "Let's Build The Future Together.",
-
-      description:
-        "Partner with LNRS Technologies to engineer scalable digital ecosystems and AI-driven platforms.",
-
-      button: "Send Message",
-    },
+    skilled: "Learning Programs",
+    ecosystem: "Student Community",
+    infrastructure: "AI Learning Assistant",
   },
-
-  /* ================= TELUGU ================= */
-
+  services: {
+    heading: "What We Offer",
+    title: "Engineering Modern Digital Experiences.",
+    learnMore: "Learn More",
+    technologies: "Technologies",
+    workflow: "Workflow",
+    cards: [
+      {
+        title: "Data & AI Engineering",
+        short: "Intelligent AI-powered systems for automation and analytics.",
+        description:
+          "We develop advanced AI solutions including automation systems, recommendation engines, predictive analytics, and enterprise AI integrations.",
+        technologies: [
+          "Python",
+          "OpenAI",
+          "TensorFlow",
+          "PyTorch",
+          "Machine Learning",
+          "Deep Learning",
+          "NLP",
+          "Scikit-Learn",
+          "Keras",
+          "Pandas",
+          "NumPy",
+          "Apache Spark",
+          "SQL",
+          "LangChain",
+          "Hugging Face",
+          "Vector DBs (Pinecone/Milvus)",
+          "MLOps",
+          "Computer Vision",
+        ],
+        process: "Research → Model Training → Integration → Optimization",
+      },
+      {
+        title: "Website Development",
+        short: "Modern responsive websites with scalable architecture.",
+        description:
+          "We build enterprise-grade responsive websites using modern frontend and backend technologies with performance optimization and scalability.",
+        technologies: [
+          "HTML5",
+          "CSS3",
+          "JavaScript",
+          "React",
+          "Next.js",
+          "Tailwind CSS",
+          "Node.js",
+          "MongoDB",
+          "TypeScript",
+          "Vue.js",
+          "Angular",
+          "Bootstrap",
+          "Sass",
+          "Express.js",
+          "GraphQL",
+          "REST APIs",
+          "Webpack",
+          "Vite",
+          "Redux",
+          "WordPress",
+        ],
+        process: "Planning → UI Design → Development → Testing → Deployment",
+      },
+      {
+        title: "Cloud Services",
+        short: "Secure scalable cloud infrastructure and deployment systems.",
+        description:
+          "Deploy scalable cloud ecosystems with monitoring, security, automation, and enterprise reliability.",
+        technologies: [
+          "AWS",
+          "Azure",
+          "Google Cloud",
+          "Docker",
+          "Kubernetes",
+          "CI/CD",
+          "Terraform",
+          "Linux",
+          "Ansible",
+          "Jenkins",
+          "GitHub Actions",
+          "Nginx",
+          "Apache",
+          "Prometheus",
+          "Grafana",
+          "Serverless",
+          "Cloudflare",
+          "S3",
+        ],
+        process: "Infrastructure Setup → Deployment → Monitoring → Scaling",
+      },
+      {
+        title: "UI/UX Designing",
+        short: "Beautiful modern interfaces focused on user experience.",
+        description:
+          "We design futuristic user interfaces with modern design systems and seamless experiences.",
+        technologies: [
+          "Figma",
+          "Adobe XD",
+          "Photoshop",
+          "Illustrator",
+          "Framer",
+          "Prototyping",
+          "UI Systems",
+          "Wireframing",
+          "User Research",
+          "Sketch",
+          "InVision",
+          "Typography",
+          "Color Theory",
+          "Design Thinking",
+          "Heuristic Evaluation",
+          "Interaction Design",
+        ],
+        process: "Research → Wireframes → Design → Prototyping",
+      },
+      {
+        title: "Digital Marketing",
+        short: "Grow your brand using performance-driven marketing strategies.",
+        description:
+          "We create digital campaigns, SEO strategies, branding systems, and social media growth strategies.",
+        technologies: [
+          "SEO",
+          "Google Ads",
+          "Meta Ads",
+          "Google Analytics",
+          "Content Marketing",
+          "Email Marketing",
+          "Social Media",
+          "SEM",
+          "SMM",
+          "Copywriting",
+          "Affiliate Marketing",
+          "HubSpot",
+          "Mailchimp",
+          "A/B Testing",
+          "Canva",
+          "CRM Systems",
+        ],
+        process: "Strategy → Campaign → Optimization → Growth",
+      },
+      {
+        title: "Full Stack Development",
+        short: "End-to-end web and mobile application development.",
+        description:
+          "We build enterprise-grade full-stack solutions with modern frontend and backend architectures.",
+        technologies: [
+          "React",
+          "Angular",
+          "Vue.js",
+          "Node.js",
+          "Express",
+          "Next.js",
+          "MongoDB",
+          "PostgreSQL",
+          "REST APIs",
+          "TypeScript",
+          "GraphQL",
+          "MySQL",
+          "Django",
+          "FastAPI",
+          "Docker",
+          "Spring Boot",
+          "Redis",
+          "Git & GitHub",
+          "Firebase",
+          "WebSockets",
+        ],
+        process: "Architecture → Development → APIs → Deployment",
+      },
+    ],
+  },
+  partners: {
+    tag: "Global Ecosystem",
+    title: "Trusted Technology Partnerships.",
+    description:
+      "Partner with LNRS Technologies to engineer scalable digital ecosystems and AI-driven platforms.",
+  },
+  contact: {
+    tag: "Start Your Journey",
+    title: "Let's Build The Future Together.",
+    button: "Send Message",
+  },
+},
   te: {
-
     nav: {
       home: "హోమ్",
       services: "సేవలు",
       about: "గురించి",
       partners: "భాగస్వాములు",
       contact: "సంప్రదించండి",
+      apply: "దరఖాస్తు",
     },
-
     hero: {
-      slides: [
-        {
-          subtitle: "మీ ప్రపంచాన్ని మార్చండి",
-          title: "డిజిటల్ భవిష్యత్తు కోసం వినూత్న పరిష్కారాలు",
-        },
-
-        {
-          subtitle: "భవిష్యత్తును ఆహ్వానించండి",
-          title: "అత్యాధునిక సాంకేతికతతో అపరిమిత అవకాశాలు",
-        },
-
-        {
-          subtitle: "ఇన్నోవేషన్ మరియు అమలు",
-          title: "AI పరిష్కారాలతో వ్యాపార అభివృద్ధి",
-        },
-      ],
+      tag: "AI-ఆధారిత సాఫ్ట్‌వేర్ సొల్యూషన్స్",
+      titlePart1: "తెలివైన పరిష్కారాలు. నిజమైన ",
+      titlePart2: "వ్యాపార ప్రభావం.",
+      description: "LNRS టెక్నాలజీస్ అనేది ఒక ప్రముఖ సాఫ్ట్‌వేర్ అభివృద్ధి మరియు IT సేవల సంస్థ, ఇది వ్యాపారాలను వృద్ధి చేయడానికి మరియు రూపాంతరం చెందడానికి వినూత్నమైన, స్కేలబుల్ మరియు సురక్షితమైన పరిష్కారాలను అందిస్తుంది.",
+      exploreBtn: "మా సేవలను అన్వేషించండి",
+      talkBtn: "మాతో మాట్లాడండి",
+      storyBtn: "మా కథనాన్ని చూడండి",
+      features: [
+        { title: "AI & ఆటోమేషన్", desc: "తెలివైన మరియు భవిష్యత్తుకు సిద్ధంగా ఉన్న పరిష్కారాలను రూపొందించండి" },
+        { title: "క్లౌడ్ & డెవొప్స్", desc: "సురక్షితమైన మరియు స్కేలబుల్ క్లౌడ్‌తో వేగవంతం చేయండి" },
+        { title: "డేటా & అనలిటిక్స్", desc: "నిజ-సమయ అంతర్దృష్తులతో నిర్ణయాలను నడపండి" },
+        { title: "సైబర్ సెక్యూరిటీ", desc: "ఎల్లప్పుడూ అత్యంత ముఖ్యమైన వాటిని రక్షించండి" }
+      ]
     },
-
     innovation: {
       tag: "భవిష్యత్ ప్రతిభను ప్రోత్సహించడం",
-
-      title: "AI ఆధారిత ఎడ్‌టెక్ ఎకోసిస్టమ్.",
-
+      title: "మా గురించి",
       description:
-        "LNRS టెక్నాలజీస్ అనేది ఆర్టిఫిషియల్ ఇంటెలిజెన్స్, సాఫ్ట్‌వేర్ డెవలప్‌మెంట్, క్లౌడ్ కంప్యూటింగ్, సైబర్ సెక్యూరిటీ, డేటా సైన్స్ మరియు డిజిటల్ ఆవిష్కరణలలో కెరీర్ల కోసం విద్యార్థులను సిద్ధం చేసే అత్యాధునిక ఎడ్‌టెక్ ప్లాట్‌ఫారమ్.",
-
-      button: "మా ప్రోగ్రామ్స్ చూడండి",
-
-      skilled: "లెర్నింగ్ ప్రోగ్రామ్స్",
-
-      ecosystem: "విద్యార్థి కమ్యూనిటీ",
-
+      "LNRS టెక్నాలజీస్ అనేది ఆర్టిఫిషియల్ ఇంటెలిజెన్స్, సాఫ్ట్‌వేర్ డెవలప్‌మెంట్, క్లౌడ్ కంప్యూటింగ్, సైబర్ సెక్యూరిటీ, డేటా సైన్స్ మరియు డిజిటల్ ఇన్నోవేషన్ వంటి రంగాలలో కెరీర్ కోసం తదుపరి తరం నిపుణులను సిద్ధం చేసే అత్యాధునిక విద్యా పర్యావరణ వ్యవస్థ.",
+      button: "మా ప్రోగ్రామ్‌లను అన్వేషించండి",
+      skilled: "నేర్చుకునే ప్రోగ్రామ్‌లు",
+      ecosystem: "విద్యార్థి సంఘం",
       infrastructure: "AI లెర్నింగ్ అసిస్టెంట్",
     },
-
     services: {
-      heading: "మా సేవలు",
-
-      title: "ఆధునిక డిజిటల్ అనుభవాల నిర్మాణం.",
-
+      heading: "మేము ఏమి ఆఫర్ చేస్తాము",
+      title: "ఆధునిక డిజిటల్ అనుభవాల ఇంజనీరింగ్.",
       learnMore: "మరింత తెలుసుకోండి",
-
-      technologies: "టెక్నాలజీలు",
-
+      technologies: "టెక్నాలజీస్",
       workflow: "వర్క్‌ఫ్లో",
-
       cards: [
         {
           title: "డేటా & AI ఇంజనీరింగ్",
-
-          short:
-            "స్మార్ట్ ఆటోమేషన్ మరియు AI ఆధారిత సిస్టమ్స్.",
-
+          short: "స్మార్ట్ ఆటోమేషన్ మరియు AI ఆధారిత సిస్టమ్స్.",
           description:
-            "ఆధునిక AI మరియు మెషిన్ లెర్నింగ్ పరిష్కారాలను అభివృద్ధి చేస్తున్నాము.",
-
+          "ఆధునిక AI మరియు మెషిన్ లెర్నింగ్ పరిష్కారాలను అభివృద్ధి చేస్తున్నాము.",
           technologies: [
             "Python",
             "OpenAI",
             "TensorFlow",
+            "PyTorch",
             "Machine Learning",
+            "Deep Learning",
+            "NLP",
+            "Scikit-Learn",
+            "Keras",
+            "Pandas",
+            "NumPy",
+            "Apache Spark",
+            "SQL",
+            "LangChain",
+            "Hugging Face",
+            "Vector DBs (Pinecone/Milvus)",
+            "MLOps",
+            "Computer Vision",
           ],
-
-          process:
-            "రిసెర్చ్ → ట్రైనింగ్ → ఇంటిగ్రేషన్ → ఆప్టిమైజేషన్",
+          process: "రిసెర్చ్ → ట్రైనింగ్ → ఇంటిగ్రేషన్ → ఆప్టిమైజేషన్",
         },
-
         {
           title: "వెబ్‌సైట్ డెవలప్‌మెంట్",
-
-          short:
-            "ఆధునిక రెస్పాన్సివ్ వెబ్‌సైట్లు మరియు స్కేలబుల్ సిస్టమ్స్.",
-
+          short: "ఆధునిక రెస్పాన్సివ్ వెబ్‌సైట్లు మరియు స్కేలబుల్ సిస్టమ్స్.",
           description:
-            "మేము ఆధునిక టెక్నాలజీలతో ఎంటర్‌ప్రైజ్ స్థాయి వెబ్‌సైట్లను నిర్మిస్తాము.",
-
+          "మేము ఆధునిక టెక్నాలజీలతో ఎంటర్‌ప్రైజ్ స్థాయి వెబ్‌సైట్లను నిర్మిస్తాము.",
           technologies: [
+            "HTML5",
+            "CSS3",
+            "JavaScript",
             "React",
+            "Next.js",
             "Tailwind CSS",
             "Node.js",
             "MongoDB",
+            "TypeScript",
+            "Vue.js",
+            "Angular",
+            "Bootstrap",
+            "Sass",
+            "Express.js",
+            "GraphQL",
+            "REST APIs",
+            "Webpack",
+            "Vite",
+            "Redux",
+            "WordPress",
           ],
-
-          process:
-            "ప్లానింగ్ → డిజైన్ → డెవలప్‌మెంట్ → టెస్టింగ్ → డిప్లాయ్‌మెంట్",
+          process: "ప్లానింగ్ → డిజైన్ → డెవలప్‌మెంట్ → टेस्टिंग → డిప్లాయ్‌మెంట్",
         },
-
         {
           title: "క్లౌడ్ సర్వీసెస్",
-
-          short:
-            "సురక్షితమైన క్లౌడ్ మౌలిక సదుపायాలు.",
-
+          short: "సురక్షితమైన క్లౌడ్ మౌలిక సదుపాయాలు.",
           description:
-            "స్కేలబుల్ మరియు సెక్యూర్ క్లౌడ్ ప్లాట్‌ఫారమ్‌లను నిర్మిస్తున్నాము.",
-
+          "స్కేలబుల్ మరియు సెక్యూర్ క్లౌడ్ ప్లాట్‌ఫారమ్‌లను నిర్మిస్తున్నాము.",
           technologies: [
             "AWS",
             "Azure",
+            "Google Cloud",
             "Docker",
             "Kubernetes",
+            "CI/CD",
+            "Terraform",
+            "Linux",
+            "Ansible",
+            "Jenkins",
+            "GitHub Actions",
+            "Nginx",
+            "Apache",
+            "Prometheus",
+            "Grafana",
+            "Serverless",
+            "Cloudflare",
+            "S3",
           ],
-
-          process:
-            "సెటప్ → డిప్లాయ్‌మెంట్ → మానిటరింగ్ → స్కేలింగ్",
+          process: "సెటప్ → డిప్లాయ్‌మెంట్ → మానిటరింగ్ → స్కేలింగ్",
         },
-
         {
           title: "UI/UX డిజైనింగ్",
-
-          short:
-            "ఆధునిక మరియు అందమైన యూజర్ ఇంటర్‌ఫేస్‌లు.",
-
+          short: "ఆధునిక మరియు అందమైన యూజర్ ఇంటర్‌ఫేస్‌లు.",
           description:
-            "మేము భవిష్యత్ డిజైన్ సిస్టమ్స్ మరియు యూజర్ అనుభవాలను రూపొందిస్తున్నాము.",
-
+          "మేము భవిష్యత్ డిజైన్ సిస్టమ్స్ మరియు యూజర్ అనుభవాలను రూపొందిస్తున్నాము.",
           technologies: [
             "Figma",
             "Adobe XD",
+            "Photoshop",
+            "Illustrator",
             "Framer",
+            "Prototyping",
             "UI Systems",
+            "Wireframing",
+            "User Research",
+            "Sketch",
+            "InVision",
+            "Typography",
+            "Color Theory",
+            "Design Thinking",
+            "Heuristic Evaluation",
+            "Interaction Design",
           ],
-
-          process:
-            "రిసెర్చ్ → వైర్‌ఫ్రేమ్స్ → డిజైన్ → ప్రోటోటైపింగ్",
+          process: "రిసెర్చ్ → వైర్‌ఫ్రేమ్స్ → డిజైన్ → ప్రోటోటైపింగ్",
         },
-
         {
           title: "డిజిటల్ మార్కెటింగ్",
-
-          short:
-            "పెర్ఫార్మెన్స్ ఆధారిత మార్కెటింగ్ వ్యూహాలు.",
-
+          short: "పెర్ఫార్మెన్స్ ఆధారిత మార్కెటింగ్ వ్యూహాలు.",
           description:
-            "SEO, బ్రాండింగ్ మరియు సోషల్ మీడియా వ్యూహాలను రూపొందిస్తున్నాము.",
-
+          "SEO, బ్రాండింగ్ మరియు సోషల్ మీడియా వ్యూహాలను రూపొందిస్తున్నాము.",
           technologies: [
             "SEO",
             "Google Ads",
             "Meta Ads",
-            "Analytics",
+            "Google Analytics",
+            "Content Marketing",
+            "Email Marketing",
+            "Social Media",
+            "SEM",
+            "SMM",
+            "Copywriting",
+            "Affiliate Marketing",
+            "HubSpot",
+            "Mailchimp",
+            "A/B Testing",
+            "Canva",
+            "CRM Systems",
           ],
-
-          process:
-            "స్ట్రాటజీ → క్యాంపెయిన్ → ఆప్టిమైజేషన్ → గ్రోత్",
+          process: "స్ట్రాటజీ → క్యాంపెయిన్ → ఆప్టిమైజేషన్ → growth",
         },
-
         {
           title: "ఫుల్ స్టాక్ డెవలప్‌మెంట్",
-
-          short:
-            "ఎండ్-టు-ఎండ్ అప్లికేషన్ డెవలప్‌మెంట్.",
-
+          short: "ఎండ్-టు-ఎండ్ అప్లికేషన్ డెవలప్‌మెంట్.",
           description:
-            "ఫ్రంట్‌ఎండ్ మరియు బ్యాక్‌ఎండ్ ఆధారిత ఆధునిక అప్లికేషన్లు.",
-
+          "ఫ్రంట్‌ఎండ్ మరియు బ్యాక్‌ఎండ్ ఆధారిత ఆధునిక అప్లికేషన్లు.",
           technologies: [
             "React",
+            "Angular",
+            "Vue.js",
             "Node.js",
             "Express",
+            "Next.js",
             "MongoDB",
+            "PostgreSQL",
+            "REST APIs",
+            "TypeScript",
+            "GraphQL",
+            "MySQL",
+            "Django",
+            "FastAPI",
+            "Docker",
+            "Spring Boot",
+            "Redis",
+            "Git & GitHub",
+            "Firebase",
+            "WebSockets",
           ],
-
-          process:
-            "ఆర్కిటెక్చర్ → డెవలప్‌మెంట్ → APIs → డిప్లాయ్‌మెంట్",
+          process: "ఆర్కిటెక్చర్ → డెవలప్‌మెంట్ → APIs → డిప్లాయ్‌మెంట్",
         },
       ],
     },
-
     partners: {
       tag: "ప్రపంచ ఎకోసిస్టమ్",
-
       title: "నమ్మకమైన సాంకేతిక భాగస్వామ్యాలు.",
+      description:
+      "LNRS Technologies తో కలిసి ఆధునిక AI మరియు డిజిటల్ ప్లాట్‌ఫారమ్‌లను నిర్మించండి.",
     },
-
     contact: {
       tag: "మీ ప్రయాణాన్ని ప్రారంభించండి",
-
       title: "మనము కలిసి భవిష్యత్తును నిర్మిద్దాం.",
-
-      description:
-        "LNRS Technologies తో కలిసి ఆధునిక AI మరియు డిజిటల్ ప్లాట్‌ఫారమ్‌లను నిర్మించండి.",
-
       button: "సందేశం పంపండి",
     },
   },
-
-
- /* ================= HINDI ================= */
-
- hi: {
-
-  nav: {
-    home: "होम",
-    services: "सेवाएं",
-    about: "हमारे बारे में",
-    partners: "साझेदार",
-    contact: "संपर्क करें",
-  },
-
-  hero: {
-    slides: [
-      {
-        subtitle: "अपनी दुनिया बदलें",
-        title: "डिजिटल भविष्य के लिए नवीन समाधान",
-      },
-
-      {
-        subtitle: "भविष्य को अपनाएं",
-        title: "आधुनिक तकनीक के साथ असीम संभावनाएं",
-      },
-
-      {
-        subtitle: "इनोवेशन और एक्सीक्यूशन",
-        title: "AI समाधानों के साथ व्यवसाय सशक्तिकरण",
-      },
-    ],
-  },
-
-  innovation: {
-    tag: "भविष्य की प्रतिभाओं को सशक्त बनाना",
-
-    title: "AI-संचालित एडटेक इकोसिस्टम।",
-
-    description:
+  hi: {
+    nav: {
+      home: "होम",
+      services: "सेवाएं",
+      about: "हमारे बारे में",
+      partners: "साझेदार",
+      contact: "संपर्क करें",
+      apply: "आवेदन",
+    },
+    hero: {
+      tag: "AI-संचालित सॉफ्टवेयर सॉल्यूशंस",
+      titlePart1: "इंटेलिजेंट सॉल्यूशंस। वास्तविक ",
+      titlePart2: "व्यावसायिक प्रभाव।",
+      description: "LNRS टेक्नोलॉजीज एक अग्रणी सॉफ्टवेयर विकास और IT सेवा कंपनी है जो व्यवसायों को बढ़ने और बदलने के लिए अभिनव, स्केलेबल और सुरक्षित समाधान प्रदान करती है।",
+      exploreBtn: "हमारी सेवाओं का अन्वेषण करें",
+      talkBtn: "बात करें",
+      storyBtn: "हमारी कहानी देखें",
+      features: [
+        { title: "AI और ऑटोमेशन", desc: "बुद्धिमान और भविष्य के लिए तैयार समाधान बनाएं" },
+        { title: "क्लाउड और डेवऑप्स", desc: "सुरक्षित और स्केलेबल क्लाउड के साथ गति बढ़ाएं" },
+        { title: "डेटा और एनालिटिक्स", desc: "वास्तविक समय के अंतर्दृष्टि के साथ निर्णय लें" },
+        { title: "साइबर सुरक्षा", desc: "हमेशा सबसे महत्वपूर्ण चीज़ों की रक्षा करें" }
+      ]
+    },
+    innovation: {
+      tag: "भविष्य की प्रतिभाओं को सशक्त बनाना",
+      title: "हमारे बारे में",
+      description:
       "LNRS टेक्नोलॉजीज एक अत्याधुनिक शैक्षणिक पारिस्थितिकी तंत्र है जो अगली पीढ़ी के पेशेवरों को आर्टिफिशियल इंटेलिजेंस, सॉफ्टवेयर डेवलपमेंट, क्लाउड कंप्यूटिंग, साइबर सुरक्षा, डेटा साइंस और डिजिटल नवाचार में करियर के लिए तैयार करता है।",
-
-    button: "हमारे प्रोग्राम्स देखें",
-
-    skilled: "लर्निंग प्रोग्राम्स",
-
-    ecosystem: "छात्र कम्युनिटी",
-
-    infrastructure: "AI लर्निंग असिस्टेंट",
-  },
-
-  /* ADD THIS */
-  services: {
-
-    heading: "हमारी सेवाएं",
-
-    title: "आधुनिक डिजिटल अनुभवों का निर्माण।",
-
-    learnMore: "और जानें",
-
-    technologies: "टेक्नोलॉजी",
-
-    workflow: "वर्कफ़्लो",
-
-    cards: [
-      {
-        title: "डेटा और AI इंजीनियरिंग",
-
-        short:
-          "AI आधारित स्मार्ट सिस्टम और ऑटोमेशन।",
-
-        description:
-          "हम AI और मशीन लर्निंग आधारित समाधान विकसित करते हैं।",
-
-        technologies: [
-          "Python",
-          "OpenAI",
-          "TensorFlow",
-        ],
-
-        process:
-          "Research → Training → Integration → Optimization",
-      },
-
-      {
-        title: "वेबसाइट डेवलपमेंट",
-
-        short:
-          "आधुनिक और स्केलेबल वेबसाइट समाधान।",
-
-        description:
-          "हम आधुनिक टेक्नोलॉजी का उपयोग करके प्रोफेशनल वेबसाइट्स बनाते हैं।",
-
-        technologies: [
-          "React",
-          "Tailwind CSS",
-          "Node.js",
-          "MongoDB",
-        ],
-
-        process:
-          "Planning → Design → Development → Testing → Deployment",
-      },
-
-      {
-        title: "क्लाउड सर्विसेज",
-
-        short:
-          "सुरक्षित और स्केलेबल क्लाउड इंफ्रास्ट्रक्चर।",
-
-        description:
-          "हम क्लाउड प्लेटफॉर्म और आधुनिक इंफ्रास्ट्रक्चर तैयार करते हैं।",
-
-        technologies: [
-          "AWS",
-          "Azure",
-          "Docker",
-        ],
-
-        process:
-          "Setup → Deployment → Monitoring → Scaling",
-      },
-
-      {
-        title: "UI/UX डिज़ाइन",
-
-        short:
-          "आधुनिक और आकर्षक यूजर इंटरफेस।",
-
-        description:
-          "हम सुंदर और उपयोगकर्ता-केंद्रित डिज़ाइन तैयार करते हैं।",
-
-        technologies: [
-          "Figma",
-          "Adobe XD",
-        ],
-
-        process:
-          "Research → Design → Prototype",
-      },
-
-      {
-        title: "डिजिटल मार्केटिंग",
-
-        short:
-          "ब्रांड ग्रोथ के लिए डिजिटल रणनीतियाँ।",
-
-        description:
-          "SEO, सोशल मीडिया और विज्ञापन रणनीतियाँ तैयार करते हैं।",
-
-        technologies: [
-          "SEO",
-          "Google Ads",
-        ],
-
-        process:
-          "Strategy → Campaign → Growth",
-      },
-
-      {
-        title: "फुल स्टैक डेवलपमेंट",
-
-        short:
-          "फ्रंटएंड और बैकएंड समाधान।",
-
-        description:
-          "एंटरप्राइज स्तर के आधुनिक एप्लिकेशन विकसित करते हैं।",
-
-        technologies: [
-          "React",
-          "Node.js",
-          "MongoDB",
-        ],
-
-        process:
-          "Architecture → APIs → Deployment",
-      },
-    ],
-  },
-
-  partners: {
-    tag: "वैश्विक इकोसिस्टम",
-
-    title: "विश्वसनीय टेक्नोलॉजी साझेदारियां।",
-  },
-
-  contact: {
-    tag: "अपनी यात्रा शुरू करें",
-
-    title: "आइए मिलकर भविष्य बनाएं।",
-
-    description:
+      button: "हमारे प्रोग्राम्स देखें",
+      skilled: "लर्निंग प्रोग्राम्स",
+      ecosystem: "छात्र समुदाय",
+      infrastructure: "AI लर्निंग असिस्टेंट",
+    },
+    services: {
+      heading: "हमारी सेवाएं",
+      title: "आधुनिक डिजिटल अनुभवों का निर्माण।",
+      learnMore: "और जानें",
+      technologies: "टेक्नोलॉजी",
+      workflow: "वर्कफ़्लो",
+      cards: [
+        {
+          title: "डेटा और AI इंजीनियरिंग",
+          short: "ऑटोमेशन और एनालिटिक्स के लिए इंटेलिजेंट सिस्टम।",
+          description:
+          "हम एंटरप्राइज एआई एकीकरण सहित उन्नत एआई समाधान विकसित करते हैं।",
+          technologies: [
+            "Python",
+            "OpenAI",
+            "TensorFlow",
+            "PyTorch",
+            "Machine Learning",
+            "Deep Learning",
+            "NLP",
+            "Scikit-Learn",
+            "Keras",
+            "Pandas",
+            "NumPy",
+            "Apache Spark",
+            "SQL",
+            "LangChain",
+            "Hugging Face",
+            "Vector DBs (Pinecone/Milvus)",
+            "MLOps",
+            "Computer Vision",
+          ],
+          process: "रिसर्च → मॉडल ट्रेनिंग → एकीकरण → ऑप्टिमाइज़ेशन",
+        },
+        {
+          title: "वेबसाइट डेवलपमेंट",
+          short: "उत्तरदायी और स्केलेबल आर्किटेक्चर वाली वेबसाइटें।",
+          description:
+          "हम आधुनिक तकनीकों के साथ एंटरप्राइज-ग्रेड उत्तरदायी वेबसाइटें बनाते हैं।",
+          technologies: [
+            "HTML5",
+            "CSS3",
+            "JavaScript",
+            "React",
+            "Next.js",
+            "Tailwind CSS",
+            "Node.js",
+            "MongoDB",
+            "TypeScript",
+            "Vue.js",
+            "Angular",
+            "Bootstrap",
+            "Sass",
+            "Express.js",
+            "GraphQL",
+            "REST APIs",
+            "Webpack",
+            "Vite",
+            "Redux",
+            "WordPress",
+          ],
+          process: "प्लानिंग → यूआई डिज़ाइन → डेवलपमेंट → टेस्टिंग → डिप्लॉयमेंट",
+        },
+        {
+          title: "क्लाउड सर्विसेज",
+          short: "सुरक्षित और स्केलेबल क्लाउड इन्फ्रास्ट्रक्चर।",
+          description:
+          "स्वचालन और एंटरप्राइज विश्वसनीयता के साथ क्लाउड प्लेटफॉर्म तैनात करें।",
+          technologies: [
+            "AWS",
+            "Azure",
+            "Google Cloud",
+            "Docker",
+            "Kubernetes",
+            "CI/CD",
+            "Terraform",
+            "Linux",
+            "Ansible",
+            "Jenkins",
+            "GitHub Actions",
+            "Nginx",
+            "Apache",
+            "Prometheus",
+            "Grafana",
+            "Serverless",
+            "Cloudflare",
+            "S3",
+          ],
+          process: "इन्फ्रास्ट्रक्चर सेटअप → डिप्लॉयमेंट → मॉनिटरिंग → स्केलिंग",
+        },
+        {
+          title: "UI/UX डिज़ाइन",
+          short: "उपयोगकर्ता अनुभव पर केंद्रित सुंदर आधुनिक इंटरफेस।",
+          description:
+          "हम आधुनिक डिजाइन सिस्टम के साथ भविष्य के यूजर इंटरफेस डिजाइन करते हैं।",
+          technologies: [
+            "Figma",
+            "Adobe XD",
+            "Photoshop",
+            "Illustrator",
+            "Framer",
+            "Prototyping",
+            "UI Systems",
+            "Wireframing",
+            "User Research",
+            "Sketch",
+            "InVision",
+            "Typography",
+            "Color Theory",
+            "Design Thinking",
+            "Heuristic Evaluation",
+            "Interaction Design",
+          ],
+          process: "रिसर्च → वायरफ्रेम → डिज़ाइन → प्रोटोटाइपिंग",
+        },
+        {
+          title: "डिजिटल मार्केटिंग",
+          short: "प्रदर्शन-संचालित मार्केटिंग रणनीतियों के साथ ब्रांड बढ़ाएं।",
+          description:
+          "हम डिजिटल अभियान, एसईओ रणनीतियाँ और सोशल मीडिया विकास तैयार करते हैं।",
+          technologies: [
+            "SEO",
+            "Google Ads",
+            "Meta Ads",
+            "Google Analytics",
+            "Content Marketing",
+            "Email Marketing",
+            "Social Media",
+            "SEM",
+            "SMM",
+            "Copywriting",
+            "Affiliate Marketing",
+            "HubSpot",
+            "Mailchimp",
+            "A/B Testing",
+            "Canva",
+            "CRM Systems",
+          ],
+          process: "रणनीति → अभियान → अनुकूलन → विकास",
+        },
+        {
+          title: "फुल स्टैक डेवलपमेंट",
+          short: "एन्ड-टू-एन्ड वेब और मोबाइल एप्लिकेशन डेवलपमेंट।",
+          description:
+          "हम आधुनिक फ्रंटएंड और बैकएंड आर्किटेक्चर के साथ समाधान बनाते हैं।",
+          technologies: [
+            "React",
+            "Angular",
+            "Vue.js",
+            "Node.js",
+            "Express",
+            "Next.js",
+            "MongoDB",
+            "PostgreSQL",
+            "REST APIs",
+            "TypeScript",
+            "GraphQL",
+            "MySQL",
+            "Django",
+            "FastAPI",
+            "Docker",
+            "Spring Boot",
+            "Redis",
+            "Git & GitHub",
+            "Firebase",
+            "WebSockets",
+          ],
+          process: "आर्किटेक्चर → एपीआई → डिप्लॉयमेंट",
+        },
+      ],
+    },
+    partners: {
+      tag: "वैश्विक इकोसिस्टम",
+      title: "विश्वसनीय टेक्नोलॉजी साझेदारियां।",
+      description:
       "LNRS Technologies के साथ आधुनिक AI और डिजिटल प्लेटफॉर्म बनाएं।",
-
-    button: "संदेश भेजें",
+    },
+    contact: {
+      tag: "अपनी यात्रा शुरू करें",
+      title: "आइए मिलकर भविष्य बनाएं।",
+      button: "संदेश भेजें",
+    },
   },
-
-},};
+};
