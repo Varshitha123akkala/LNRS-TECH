@@ -24,13 +24,17 @@ function HeroSlider() {
       id="home"
       className="relative min-h-screen bg-[#f8fafc] text-slate-900 flex items-center pt-24 lg:pt-0 overflow-hidden z-10"
     >
-      {/* Mobile-Only Background Image Overlay */}
-      <div 
-        className="absolute inset-0 z-0 bg-cover bg-center lg:hidden block pointer-events-none"
-        style={{
-          backgroundImage: 'url("/images/glass_building.png")',
-        }}
-      />
+      {/* Mobile & Tablet Background Image Overlay with Zoom-Pan */}
+      <div className="absolute inset-0 z-0 lg:hidden block pointer-events-none overflow-hidden">
+        <div 
+          className="w-full h-full hero-building-image"
+          style={{
+            backgroundImage: 'url("/images/glass_building.png")',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+          }}
+        />
+      </div>
 
 
       {/* Background visual decorations (subtle gradients/dots) */}
