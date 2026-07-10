@@ -7,19 +7,13 @@ import {
   LuBellOff,
   LuVolume2,
   LuX, 
-  LuPaperclip, 
   LuSend, 
-  LuMessageSquare, 
-  LuThumbsUp, 
-  LuThumbsDown, 
   LuCopy, 
   LuRotateCcw,
   LuTerminal,
   LuCpu,
   LuServer,
   LuShieldAlert,
-  LuDatabase,
-  LuGlobe,
   LuExternalLink
 } from "react-icons/lu";
 
@@ -107,6 +101,34 @@ const getAIResponse = (input) => {
     };
   }
 
+  if (query.includes("why choose") || query.includes("why lnrs") || query.includes("benefits of lnrs")) {
+    return {
+      text: "LNRS Technologies is built on three core pillars: 1. Zero-compromise security compliance, 2. Elite full-stack engineering expertise (React, Node, Python, PyTorch), and 3. Transparent, client-aligned agile sprints. We guarantee robust SLAs, premium product aesthetics, and reliable 24/7 technical support.",
+      richType: "general"
+    };
+  }
+
+  if (query.includes("support") || query.includes("post-launch") || query.includes("maintenance")) {
+    return {
+      text: "Yes, we offer comprehensive post-launch support and active maintenance packages. This includes 24/7 system uptime monitoring, immediate patch fixes, cloud performance optimizations, and security audits to ensure your product remains robust and secure.",
+      richType: "general"
+    };
+  }
+
+  if (query.includes("industries") || query.includes("sector") || query.includes("specialize")) {
+    return {
+      text: "We deliver tailored digital solutions across multiple specialized sectors: 1. Fintech & Banking (high-security payment flows), 2. Healthcare & Biotech (HIPAA-compliant platforms), 3. Retail & E-commerce, 4. Logistics, and 5. Government Services.",
+      richType: "general"
+    };
+  }
+
+  if (query.includes("security") || query.includes("compliance") || query.includes("safe") || query.includes("secure")) {
+    return {
+      text: "Security is woven into our code architecture. We enforce end-to-end data encryption, configure secure AWS/Azure VPCs, run automated vulnerability penetration checks, and adhere to industry standards including SOC2, ISO 27001, and HIPAA compliance requirements.",
+      richType: "general"
+    };
+  }
+
   if (query.includes("stack") || query.includes("technology") || query.includes("ecosystem")) {
     return {
       text: "Our engineers build using modern, robust enterprise stacks engineered for scale and speed:",
@@ -190,8 +212,7 @@ function ChatBot() {
   // Reset confirm dialog
   const [showResetConfirm, setShowResetConfirm] = useState(false);
 
-  // Message ratings (thumbs up/down)
-  const [ratings, setRatings] = useState({});
+
 
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
@@ -205,11 +226,6 @@ function ChatBot() {
 
   // Handle SpeechSynthesis completion checks
   useEffect(() => {
-    const handleSpeechEnd = () => {
-      setIsSpeaking(false);
-      setActiveSpeechMsgId(null);
-    };
-
     if (synth) {
       synth.cancel(); // Reset any ongoing speech
     }
@@ -259,46 +275,7 @@ function ChatBot() {
     }, 1200);
   };
 
-  // Trigger Speech Recognition (Voice Mode)
-  const startVoiceMode = () => {
-    if (!SpeechRecognition) {
-      setIsListening(true);
-      setVoiceStatusText("Speech API not supported in browser.");
-      setTimeout(() => setIsListening(false), 2500);
-      return;
-    }
 
-    const recognition = new SpeechRecognition();
-    recognition.continuous = false;
-    recognition.interimResults = false;
-    recognition.lang = "en-US";
-
-    recognition.onstart = () => {
-      setIsListening(true);
-      setVoiceStatusText("Speak naturally. I'm listening...");
-    };
-
-    recognition.onerror = (e) => {
-      console.error(e);
-      setVoiceStatusText("Failed to recognize speech.");
-      setTimeout(() => setIsListening(false), 1500);
-    };
-
-    recognition.onend = () => {
-      setIsListening(false);
-    };
-
-    recognition.onresult = (event) => {
-      const speechToText = event.results[0][0].transcript;
-      setVoiceStatusText("Processing...");
-      setTimeout(() => {
-        setIsListening(false);
-        handleSendMessage(speechToText);
-      }, 800);
-    };
-
-    recognition.start();
-  };
 
   // Text to Speech Response speaker
   const toggleSpeechRead = (msgId, textContent) => {
@@ -350,13 +327,7 @@ function ChatBot() {
     navigator.clipboard.writeText(text);
   };
 
-  // Handle rating thumb toggle
-  const handleRateMessage = (msgId, type) => {
-    setRatings((prev) => ({
-      ...prev,
-      [msgId]: prev[msgId] === type ? null : type
-    }));
-  };
+
 
   // Textarea dynamic sizing helper
   const handleKeyDown = (e) => {
@@ -381,6 +352,10 @@ function ChatBot() {
     { label: "AI & ML", text: "Tell me about AI Solutions" },
     { label: "Cloud Services", text: "Cloud & DevOps Services" },
     { label: "Software Dev", text: "What services does LNRS provide?" },
+    { label: "Why LNRS?", text: "Why should we choose LNRS Technologies?" },
+    { label: "Support", text: "Do you offer post-launch support?" },
+    { label: "Industries", text: "Which industries do you specialize in?" },
+    { label: "Data Security", text: "How do you ensure data security & compliance?" },
     { label: "Internships", text: "Do you provide internships?" },
     { label: "Tech Stack", text: "Which technologies does LNRS use?" },
     { label: "Collaboration", text: "How can enterprises collaborate with LNRS?" },
@@ -606,20 +581,12 @@ function ChatBot() {
                             {msg.richData.map((role, rIdx) => (
                               <div 
                                 key={rIdx} 
-                                onClick={() => {
-                                  // Find Careers Page trigger from navbar if possible
-                                  window.location.hash = "#career";
-                                  const event = new CustomEvent("navigate-section", { detail: "career" });
-                                  window.dispatchEvent(event);
-                                  setOpen(false);
-                                }}
-                                className="p-2.5 bg-slate-50 hover:bg-slate-100/80 border border-slate-100 hover:border-slate-200 rounded-lg flex items-center justify-between cursor-pointer transition-colors group"
+                                className="p-2.5 bg-slate-50 border border-slate-100 rounded-lg flex items-center justify-between select-none"
                               >
                                 <div className="text-left">
                                   <h4 className="text-[10px] font-black text-slate-900 leading-none mb-0.5">{role.role}</h4>
                                   <p className="text-[8px] text-slate-400 font-bold uppercase tracking-wider">{role.depth}</p>
                                 </div>
-                                <span className="text-[10px] font-bold text-blue-600 group-hover:translate-x-0.5 transition-transform">&rarr;</span>
                               </div>
                             ))}
                           </div>
@@ -646,18 +613,6 @@ function ChatBot() {
                       <span className="text-[8px] font-bold uppercase tracking-wider text-slate-400 mr-2">
                         {msg.timestamp}
                       </span>
-                      <button
-                        onClick={() => handleRateMessage(msg.id, "up")}
-                        className={`hover:text-blue-500 transition bg-transparent border-0 cursor-pointer ${ratings[msg.id] === "up" ? "text-blue-500" : ""}`}
-                      >
-                        <LuThumbsUp className="w-3.5 h-3.5" />
-                      </button>
-                      <button
-                        onClick={() => handleRateMessage(msg.id, "down")}
-                        className={`hover:text-red-500 transition bg-transparent border-0 cursor-pointer ${ratings[msg.id] === "down" ? "text-red-500" : ""}`}
-                      >
-                        <LuThumbsDown className="w-3.5 h-3.5" />
-                      </button>
                       <button
                         onClick={() => copyMessageToClipboard(msg.text)}
                         className="hover:text-blue-500 transition bg-transparent border-0 cursor-pointer"

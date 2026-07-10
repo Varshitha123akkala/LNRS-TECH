@@ -15,7 +15,7 @@ function HeroSlider() {
   const handleScrollTo = (id) => {
     const el = document.getElementById(id);
     if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
+      window.lenis?.scrollTo(el, { duration: 1.2 });
     }
   };
 

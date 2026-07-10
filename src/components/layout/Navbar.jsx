@@ -215,14 +215,6 @@ function Navbar({ onNavigateSection, onSelectService, onSelectCareerTab, activeV
               "
             >
               <a
-                href="#home"
-                onClick={(e) => handleNavClick(e, "home")}
-                className={navLinkClass}
-              >
-                {t.nav.home}
-              </a>
-
-              <a
                 href="#about"
                 onClick={(e) => handleNavClick(e, "about")}
                 className={navLinkClass}
@@ -574,7 +566,6 @@ function Navbar({ onNavigateSection, onSelectService, onSelectCareerTab, activeV
               <div className="flex-1 flex flex-col justify-start pt-6 md:pt-8 bg-transparent border-r border-white/10">
                 <div className="border-t border-white/10 w-full">
                   {[
-                    { label: t.nav.home, target: "home", hasPlus: false },
                     { label: "What We Do", target: "what-we-do", hasPlus: true },
                     { label: t.nav.about, target: "about", hasPlus: false },
                     { label: "Careers", target: "career", hasPlus: true },

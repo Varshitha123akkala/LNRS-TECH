@@ -1,8 +1,6 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
-  FaArrowLeft, 
-  FaArrowRight,
   FaChevronDown, 
   FaCode, 
   FaUsers, 
@@ -12,14 +10,7 @@ import {
   FaLightbulb, 
   FaRocket, 
   FaRobot, 
-  FaCloud, 
-  FaShieldAlt, 
-  FaDatabase, 
-  FaUserAstronaut, 
-  FaPaperPlane,
-  FaCogs,
-  FaChartLine,
-  FaCertificate
+  FaPaperPlane
 } from "react-icons/fa";
 
 // ================= HERO BANNER COMMON DESIGN =================
@@ -1149,7 +1140,6 @@ function CareersPage({ tab, onTabChange, onBack }) {
             <span className="text-slate-600 font-normal">/</span>
             <span className="text-cyan-400 flex items-center gap-1">
               Careers
-              <span className="text-[8px] text-cyan-400">▼</span>
             </span>
           </div>
         </div>

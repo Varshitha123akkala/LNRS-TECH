@@ -1,19 +1,10 @@
 import { useState, useRef } from "react";
 import { motion } from "framer-motion";
-import { useLanguage } from "../../context/LanguageContext";
-import { translations } from "../../translations/translations";
 import {
   FaMapMarkerAlt,
   FaPhoneAlt,
   FaClock,
-  FaEnvelope,
-  FaRobot,
-  FaCloud,
-  FaChartLine,
-  FaCogs,
-  FaShieldAlt,
-  FaSync,
-  FaArrowLeft
+  FaEnvelope
 } from "react-icons/fa";
 
 // ================= MAGNETIC HOVER WRAPPER =================
@@ -69,45 +60,7 @@ function MagneticWrapper({ children, className, onClick, href, target, rel }) {
   );
 }
 
-// ================= FLOATING TECH CHIP COMPONENT =================
-function FloatingChip({ icon, label, positionClass, mousePos, multX, multY, delay }) {
-  return (
-    <motion.div
-      className={`absolute ${positionClass} z-20`}
-      animate={{ y: [0, -8, 0] }}
-      transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay }}
-    >
-      <div
-        className="flex items-center gap-2 px-3.5 py-2 bg-white/90 backdrop-blur-md border border-slate-200/60 rounded-full shadow-[0_8px_30px_rgba(15,23,42,0.06)] select-none text-slate-800 text-[10px] sm:text-xs font-black whitespace-nowrap"
-        style={{
-          transform: `translate(${mousePos.x * multX}px, ${mousePos.y * multY}px)`,
-          transition: "transform 0.3s ease-out"
-        }}
-      >
-        <span className="text-[10px] sm:text-xs flex items-center justify-center shrink-0">{icon}</span>
-        <span>{label}</span>
-      </div>
-    </motion.div>
-  );
-}
-
 export default function ContactDetailsPage({ onBack, onSelectCareerTab }) {
-  const { language } = useLanguage();
-  const t = translations[language];
-
-  // Parallax Mouse tracking
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    setMousePos({ x, y });
-  };
-
-  const handleMouseLeave = () => {
-    setMousePos({ x: 0, y: 0 });
-  };
 
   return (
     <div className="bg-[#f8fafc] min-h-screen lg:h-screen flex flex-col justify-center pt-20 lg:pt-24 pb-8 lg:pb-12 px-6 relative overflow-hidden select-none">
@@ -142,7 +95,6 @@ export default function ContactDetailsPage({ onBack, onSelectCareerTab }) {
             <span className="text-slate-300 font-normal">/</span>
             <span className="text-blue-600 flex items-center gap-1">
               Contact
-              <span className="text-[8px] text-blue-500">▼</span>
             </span>
           </div>
         </div>
@@ -152,8 +104,6 @@ export default function ContactDetailsPage({ onBack, onSelectCareerTab }) {
           initial={{ opacity: 0, y: 30, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          onMouseMove={handleMouseMove}
-          onMouseLeave={handleMouseLeave}
           className="group/card w-full bg-gradient-to-b from-white to-[#f8fbff] border border-[#e6eef8] rounded-[24px] shadow-[0_20px_85px_rgba(15,23,42,0.04)] hover:shadow-[0_30px_100px_rgba(15,23,42,0.06)] hover:-translate-y-0.5 transition-all duration-500 overflow-hidden p-6 md:p-8 lg:p-10"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">

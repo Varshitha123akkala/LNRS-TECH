@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { motion } from "framer-motion";
-import { FaArrowLeft } from "react-icons/fa";
 
 const solutions = [
   {
@@ -110,7 +109,6 @@ function SolutionsPage({ onSelectService, onBack }) {
             <span className="text-slate-300 font-normal">/</span>
             <span className="text-blue-600 flex items-center gap-1">
               Solutions
-              <span className="text-[8px] text-blue-500">▼</span>
             </span>
           </div>
         </div>

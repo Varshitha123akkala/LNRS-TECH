@@ -1,7 +1,5 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { useLanguage } from "../../context/LanguageContext";
-import { translations } from "../../translations/translations";
 
 // ================= DYNAMIC COUNTER ENGINE =================
 function Counter({ endValue }) {

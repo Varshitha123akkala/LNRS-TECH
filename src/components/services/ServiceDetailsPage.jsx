@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { FaArrowLeft, FaCogs, FaTools } from "react-icons/fa";
+import { FaCogs, FaTools } from "react-icons/fa";
 import { useLanguage } from "../../context/LanguageContext";
 import { translations } from "../../translations/translations";
 
@@ -108,7 +108,6 @@ function ServiceDetailsPage({ service, onBack }) {
             <span className="text-gray-600 font-normal">/</span>
             <span className="text-cyan-400 flex items-center gap-1">
               {service.title.split(" & ")[0].split(" Development")[0]}
-              <span className="text-[8px] text-cyan-400">▼</span>
             </span>
           </div>
         </div>

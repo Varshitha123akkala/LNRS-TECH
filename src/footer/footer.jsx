@@ -9,15 +9,7 @@ import {
   FaPhoneAlt
 } from "react-icons/fa";
 
-// ================= FUTURISTIC CANVAS ECOSYSTEM BACKGROUND =================
-const driftPointsFooter = [
-  { size: 3, left: 12, top: 20, dx: 35, dy: -60, duration: 16, color: "#22d3ee" },
-  { size: 4, left: 30, top: 65, dx: -20, dy: -40, duration: 20, color: "#a855f7" },
-  { size: 2, left: 75, top: 15, dx: 25, dy: -70, duration: 14, color: "#22d3ee" },
-  { size: 5, left: 22, top: 80, dx: -15, dy: -50, duration: 24, color: "#a855f7" },
-  { size: 3, left: 88, top: 70, dx: 20, dy: -35, duration: 18, color: "#22d3ee" },
-  { size: 4, left: 50, top: 40, dx: -25, dy: -55, duration: 22, color: "#a855f7" },
-];
+
 
 function EcosystemBackground() {
   return (

@@ -183,7 +183,7 @@ function WhyUsSection() {
   const handleScrollToContact = () => {
     const contact = document.getElementById("contact");
     if (contact) {
-      contact.scrollIntoView({ behavior: "smooth" });
+      window.lenis?.scrollTo(contact, { duration: 1.2 });
     }
   };
 

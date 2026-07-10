@@ -30,10 +30,12 @@ function App() {
   useEffect(() => {
     // Initialize Lenis smooth scroll
     const lenis = new Lenis({
-      duration: 0.9, // Snappier scrolling
+      duration: 1.2, // Extremely smooth scrolling duration
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
+
+    window.lenis = lenis;
 
     let rafId;
     function raf(time) {
@@ -48,26 +50,27 @@ function App() {
     return () => {
       lenis.destroy();
       cancelAnimationFrame(rafId);
+      window.lenis = null;
     };
   }, []);
 
   const handleSelectService = (service) => {
     setSelectedService(service);
     setActiveView("details");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.lenis?.scrollTo(0, { duration: 0.8 });
   };
 
   const handleSelectCareerTab = (tabId) => {
     setCareerTab(tabId);
     setActiveView("career");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.lenis?.scrollTo(0, { duration: 0.8 });
   };
 
   const handleNavigateSection = (sectionId) => {
     if (sectionId === "solutions") {
       setActiveView("solutions");
       setSelectedService(null);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.lenis?.scrollTo(0, { duration: 0.8 });
       return;
     }
     if (activeView !== "home") {
@@ -77,9 +80,9 @@ function App() {
     setTimeout(() => {
       const element = document.getElementById(sectionId);
       if (element) {
-        element.scrollIntoView({ behavior: "smooth" });
+        window.lenis?.scrollTo(element, { duration: 1.2 });
       } else if (sectionId === "home") {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.lenis?.scrollTo(0, { duration: 1.2 });
       }
     }, 200); // 200ms delay guarantees element is mounted and rendered
   };
@@ -107,10 +110,10 @@ function App() {
               <WhyUsSection />
               <ServicesSection 
                 onSelectService={handleSelectService} 
-                onExploreSolutions={() => { setActiveView("solutions"); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+                onExploreSolutions={() => { setActiveView("solutions"); window.lenis?.scrollTo(0, { duration: 0.8 }); }}
               />
               <PartnersSection />
-              <ContactSection onGetInTouch={() => { setActiveView("contact-details"); window.scrollTo({ top: 0, behavior: "smooth" }); }} />
+              <ContactSection onGetInTouch={() => { setActiveView("contact-details"); window.lenis?.scrollTo(0, { duration: 0.8 }); }} />
             </Suspense>
           </>
         ) : activeView === "details" ? (
